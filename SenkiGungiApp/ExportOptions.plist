@@ -15,7 +15,7 @@
 	<key>provisioningProfiles</key>
 	<dict>
 		<key>com.takeo.SenkiGungi</key>
-		<string>SenkiGungi AppStore 2026</string>
+		<string>SenkiGungi AppStore 2026 Distribution</string>
 	</dict>
 	<key>stripSwiftSymbols</key>
 	<true/>
