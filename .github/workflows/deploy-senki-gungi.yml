@@ -37,8 +37,9 @@ jobs:
           ASC_API_KEY_BASE64: ${{ secrets.ASC_API_KEY_BASE64 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          SENKIGUNGI_PROFILE_BASE64: ${{ secrets.SENKIGUNGI_PROFILE_BASE64 }}
         run: |
-          for value in BUILD_CERTIFICATE_BASE64 P12_PASSWORD KEYCHAIN_PASSWORD ASC_API_KEY_BASE64 ASC_KEY_ID ASC_ISSUER_ID; do
+          for value in BUILD_CERTIFICATE_BASE64 P12_PASSWORD KEYCHAIN_PASSWORD ASC_API_KEY_BASE64 ASC_KEY_ID ASC_ISSUER_ID SENKIGUNGI_PROFILE_BASE64; do
             if [ -z "${!value}" ]; then
               echo "Required secret is missing: $value"
               exit 1
@@ -67,6 +68,20 @@ jobs:
         run: |
           mkdir -p "$HOME/.appstoreconnect/private_keys"
           echo -n "$ASC_API_KEY_BASE64" | base64 --decode -o "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Install Senki Gungi provisioning profile
+        env:
+          SENKIGUNGI_PROFILE_BASE64: ${{ secrets.SENKIGUNGI_PROFILE_BASE64 }}
+        run: |
+          PROFILE_PATH="$RUNNER_TEMP/SenkiGungi.mobileprovision"
+          PROFILE_PLIST="$RUNNER_TEMP/SenkiGungiProfile.plist"
+          echo -n "$SENKIGUNGI_PROFILE_BASE64" | base64 --decode -o "$PROFILE_PATH"
+          security cms -D -i "$PROFILE_PATH" > "$PROFILE_PLIST"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$PROFILE_PLIST")
+          PROFILE_APP_ID=$(/usr/libexec/PlistBuddy -c 'Print Entitlements:application-identifier' "$PROFILE_PLIST")
+          test "$PROFILE_APP_ID" = "JS3245KG7Q.com.takeo.SenkiGungi"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
 
       - name: Build archive
         run: |
