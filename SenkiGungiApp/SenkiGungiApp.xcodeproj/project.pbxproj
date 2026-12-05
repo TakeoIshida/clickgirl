@@ -1,0 +1,1006 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00083A6DE32E597135C0BD89 /* char_04_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 68AA6F6DDCAF0EEDE8818D3D /* char_04_bond.png */; };
+		008A87C96AA4E8ABE56812F1 /* char_07_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C5363ED5341182879E120EB /* char_07_defeat.png */; };
+		0092FAD6C21A01026DB5BD02 /* char_08_select.png in Resources */ = {isa = PBXBuildFile; fileRef = F67FDDCF1E88E6FB73B8D2B9 /* char_08_select.png */; };
+		02070996A93437DE0AEEA3E7 /* TACTICAL_DIALOGUE.json in Resources */ = {isa = PBXBuildFile; fileRef = 98F557886355B20ED8F599A4 /* TACTICAL_DIALOGUE.json */; };
+		0390D018E5ABE0F8284B08E8 /* char_05_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FDFFE045EE584D340F5B4C1 /* char_05_attack.png */; };
+		04E1B48421FD71771431C1A1 /* CHARACTER_DIALOGUE.json in Resources */ = {isa = PBXBuildFile; fileRef = F173B3389D39ABF75397F811 /* CHARACTER_DIALOGUE.json */; };
+		051D91D571DE9A57958A7FEC /* char_11_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = B6CEE1337A7E940010419408 /* char_11_happy.png */; };
+		07587AE27EE3047A45A3EE83 /* char_02_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = CE4370A284D9AF937C4FBC8D /* char_02_defeat.png */; };
+		07DFB1F54F7FCE7D0BC1F712 /* char_10_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C7068323E5633C7D5A370DA /* char_10_awakening.png */; };
+		0C97536BA0267C479CE816CE /* char_03_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = E0C640CA7CCDB4B4E7BCD2D5 /* char_03_victory.png */; };
+		0E8C33672753B7C3BAF1FF3C /* char_05_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = CB7AFFD975D5EA6104AB0BCE /* char_05_worried.png */; };
+		0ED69F5672A2785DB2546097 /* char_01_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F62BA5EE20FABF1AB89236F /* char_01_happy.png */; };
+		10DB8A89CFC51B95513DA835 /* char_14_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = F3882658A41CA75CE2B47AD2 /* char_14_victory.png */; };
+		13BD212D4E9B94BA0AD85B87 /* char_09_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = CC90C551E110D843CD00F319 /* char_09_bond.png */; };
+		144E0D9BE8A805B73BECE95B /* char_09_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 0C1C89833EF3A6DC6A9289FA /* char_09_base.png */; };
+		1535E32E4C87628965DF5C8F /* char_08_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = F8D82C23DD915DED7F2AFAF8 /* char_08_worried.png */; };
+		1708BED86D5EFCA6431D9FD6 /* char_03_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = A6CC7B6B8E1A8C31C49A56AD /* char_03_happy.png */; };
+		17EAE08B55C460A257EC4B1F /* char_05_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 07A5E1B51BE861CBE36F09D6 /* char_05_idle.png */; };
+		1A4ECEE692DE444C17F7D5E3 /* char_02_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = A629E60038AFE72D23A2FAE8 /* char_02_idle.png */; };
+		1BD9ED1E80934033DA8345DE /* char_03_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = A355F90718B333774D863305 /* char_03_skill.png */; };
+		1E187ABBF3AA4D98B94BC3CF /* char_10_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = A9B3B7A40611020E00DB1953 /* char_10_worried.png */; };
+		1E341FE5027FE0208B37EFC3 /* char_03_base.png in Resources */ = {isa = PBXBuildFile; fileRef = B5E3DB80F8A7E861AFC8F39C /* char_03_base.png */; };
+		20742855583DAD9AECDFFEB1 /* ShichijinRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01005D6885A8958ECB5E05E /* ShichijinRules.swift */; };
+		2133E400CCF9709438E525EC /* char_04_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = F1F5679B212C315FD81A9C09 /* char_04_awakening.png */; };
+		244235145400E6907E0BD1B0 /* char_10_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 93DC27AE6B69A7118AA1F1DA /* char_10_select.png */; };
+		24F37396F70152C54681DE37 /* char_11_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = DEB74638ED3E361CA24650A6 /* char_11_bond.png */; };
+		26EDDD930D111C277FB0E30A /* char_05_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 7EA47E457387425FED096C21 /* char_05_select.png */; };
+		2A1DA98DE994F775D5A9344D /* char_07_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 1DD1087D43A41A291B558046 /* char_07_awakening.png */; };
+		2A95EA7618B5B32B844B462A /* char_06_base.png in Resources */ = {isa = PBXBuildFile; fileRef = FFE39EAEC061A127FF6E4AB8 /* char_06_base.png */; };
+		2B1D7E7DD13A5AC3482B7824 /* char_01_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 0B993E3A49B24B99520EAAE5 /* char_01_awakening.png */; };
+		2B52675D886D2051238F5211 /* char_03_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 0567D488E5B9B80C71416ACB /* char_03_defeat.png */; };
+		2E30CF190286B65B7EDB2D57 /* char_05_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 8EEC218C7D1DA46D5D0C7F6D /* char_05_defeat.png */; };
+		2E4D217016F3B6A11DD614EA /* char_05_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F0E167C75958B9C01054F15 /* char_05_awakening.png */; };
+		3525456BE2ED0D1D22212D8C /* char_02_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 22B06AD7DFE395E7D071CFB5 /* char_02_awakening.png */; };
+		36C1CA461E15D55BC9ED9B29 /* char_07_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 24D0661F5DBA78762D6E5E53 /* char_07_bond.png */; };
+		388C75BC292C86E27DFCDF45 /* char_07_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 3F23C8B717DDD6468B0D7255 /* char_07_select.png */; };
+		393354CF3425A8BA00FDC626 /* char_12_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = FE4EA35F63A9A3E2D09125AA /* char_12_victory.png */; };
+		3AF2AA8F93C18F6E81B877DE /* char_01_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = 14690CC2CECCD1649548C558 /* char_01_skill.png */; };
+		3CDE8B7F228E91918DB74E8E /* char_03_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C917B1528C166E597F0C080 /* char_03_bond.png */; };
+		3F398D8F0691753358A4355E /* char_13_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 28A9C1174D0FA9CC5C5729BA /* char_13_base.png */; };
+		414B955294EED7510D4283BC /* char_13_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D60578D89FB3EA7EE5DBCF5 /* char_13_victory.png */; };
+		4217D6A34429352E849C081A /* char_08_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 358C259386E7315D1A72A5FF /* char_08_defeat.png */; };
+		42224861F9BC0877D89DF4BE /* RuleReferenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D8465B5CBA8BF6C0B65BEC /* RuleReferenceView.swift */; };
+		4247B58487326EF6625F7FA8 /* char_07_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 6184AE012F076587DD3F086C /* char_07_base.png */; };
+		44116822C977C0C98CC17712 /* char_01_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 254D7D11B46DD13E4A0E227B /* char_01_worried.png */; };
+		4718D8A7E80B6C21DE6B1957 /* char_05_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = AA0D197DD777606B5A31997D /* char_05_victory.png */; };
+		473F3277662D1DF68526B027 /* char_14_base.png in Resources */ = {isa = PBXBuildFile; fileRef = D3C1747EA0470247F47DFC60 /* char_14_base.png */; };
+		4792CF63151D5BF3148BD6E2 /* char_04_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = B8AB9166071F50B480097192 /* char_04_happy.png */; };
+		4EA70AFA58DE254ADB93A3B5 /* char_12_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = A6773ECBBC1E1032B283663F /* char_12_idle.png */; };
+		4F70DEDDAD741B078C599CF9 /* char_08_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 656F598A1503A6156C675EC4 /* char_08_victory.png */; };
+		507D05D051A72FDDD787293E /* char_07_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = D1D651862A6A652C09BA4E1F /* char_07_happy.png */; };
+		535BC2CD471D54D584D70742 /* char_02_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 01DCFA360CF6F898C4FEE523 /* char_02_worried.png */; };
+		5399FC4F5F9CCBC7B2BE034E /* char_10_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = F2E2896519E66C9DF54FA19D /* char_10_happy.png */; };
+		5495884CDF082C6B496D2929 /* char_05_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F95FBFD2E1A6732720C33DB /* char_05_base.png */; };
+		553961766CB7FE87635519E3 /* CPU_OPPONENTS.json in Resources */ = {isa = PBXBuildFile; fileRef = 1A5CD33B67D7FB3073890571 /* CPU_OPPONENTS.json */; };
+		57478AC37E992D5513FD9847 /* char_12_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 46CD9BF87FC721451F6B8C1A /* char_12_awakening.png */; };
+		57FCEB1754E7F24029796C96 /* char_09_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 5B7B475D95483B365CB6C7CB /* char_09_awakening.png */; };
+		5813BDA2A064DDBB0E06B8B2 /* char_09_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = CBC0D672DBEDC33D5E306054 /* char_09_victory.png */; };
+		583EE05B1088D3396363E0CD /* char_13_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 8EE7DF14E8E1BB3A9D151CB6 /* char_13_idle.png */; };
+		5B588F07D1E11BDED02B5F40 /* char_11_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 66F8B07CEEC4220F301D6F2D /* char_11_base.png */; };
+		60A8100C2F919CFB0003639C /* char_14_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = E625DEB39C05D6EFF3C2FD4A /* char_14_idle.png */; };
+		61816B1E6AD345F76B30E67A /* char_12_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = DDDF4BA37D585CB45A4CC794 /* char_12_attack.png */; };
+		6226B69F16D2262A269F7A9C /* char_14_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B674B37FF8E55E6C8DB7ECF /* char_14_awakening.png */; };
+		62E712486986D53C389A031A /* char_06_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = AF7D33A276E499D1A01550C5 /* char_06_bond.png */; };
+		63FAD746CECA0F6F3C4ED50B /* char_12_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 6C846805EC044922F311F9D6 /* char_12_defeat.png */; };
+		67140CE9AD5EB8E9D5A9E901 /* char_03_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 20350DE0070FC328773E259C /* char_03_awakening.png */; };
+		6E9E5943F36344EFC7B3B9DD /* char_12_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 72281A7EEB947179F3BE4219 /* char_12_worried.png */; };
+		6EA42A86E65A3D4D26A1E53B /* char_01_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = A0A360818EFA68993CD00D17 /* char_01_defeat.png */; };
+		72060A7812CE7BA7B887CA05 /* char_06_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = 0CB9B7575CFB3C27BBC85F6B /* char_06_skill.png */; };
+		739BB14C4FFA40C6AFBEA731 /* char_13_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = ECB31A66871267ADA9240096 /* char_13_awakening.png */; };
+		73E503F0C2FAB8A5707E2B24 /* char_11_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 2E60C370909F15BDF6D59BB4 /* char_11_attack.png */; };
+		750EF4C1D9BDDFC4C07E6E94 /* char_05_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 637EDFEB4435C2BF76A3456F /* char_05_happy.png */; };
+		7532BDE733CB8A5A73CCF9A9 /* char_14_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 3FAE22B644578F3D97148C5B /* char_14_bond.png */; };
+		75C5C5E996A34B6BD47739A5 /* char_01_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = CC6A47FEA022C8EB6CB5C993 /* char_01_attack.png */; };
+		78B33120AF34E39C8CD57C85 /* char_10_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 922F9471D1E71957CAB0C67E /* char_10_defeat.png */; };
+		7CC46CEC9F914E9A27DCA5E1 /* char_01_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 289753658704F2E7A1CF4631 /* char_01_bond.png */; };
+		7D4CF3838470F314FB6C476A /* PlaytestExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3782F7BCCB46F5B1A0FD80 /* PlaytestExport.swift */; };
+		7DFE403D550F735CE2F08092 /* char_10_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = BD3F8762A4231D6261DFDA08 /* char_10_bond.png */; };
+		7EF0DBA32F86410D83C2881E /* char_04_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = BCFBE2928680400A7B333AE8 /* char_04_attack.png */; };
+		814BD40B953683295AECFB43 /* char_09_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 3978CE6C69044883D876FC5D /* char_09_defeat.png */; };
+		81C796E0E9C6F372427C3582 /* char_10_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = AECB7C7E0EC8EA319FDCCEBD /* char_10_idle.png */; };
+		83D5131E4C650AECFE648D63 /* char_12_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D33D321BED38563E190E11C /* char_12_skill.png */; };
+		84E7B6CFD8ECA7C95E6439FA /* char_04_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 20373C8160983E466C535F3C /* char_04_base.png */; };
+		86C95E406282F344BDF385D2 /* char_09_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = C112989B10E609A774DEE622 /* char_09_idle.png */; };
+		8A21CC2FD66B422DCADEE780 /* char_13_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 7FAA3CD2C91F7BE29D71AC57 /* char_13_select.png */; };
+		8B647338146BEC09FE4FB3B8 /* char_13_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = D2F20536D80EDB818696ED29 /* char_13_attack.png */; };
+		8E83C856AA2383C5C062B617 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 32740B11F06907F97AC57A57 /* Assets.xcassets */; };
+		8F144AD6D90EDF583A1DB2FA /* char_04_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 6065BAF5D450042D3A5EA07F /* char_04_defeat.png */; };
+		8FB95AD9B2FC5BEB86B7CEB7 /* SenkiGungiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 627689E51CCF96B58EFFF79A /* SenkiGungiApp.swift */; };
+		91790D1106741DFD9EDF6702 /* char_05_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = FE8D4439FBB22DCE8E459149 /* char_05_bond.png */; };
+		92D49DC9BF33AE0E23ED1E51 /* char_01_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 35D177C33ED88C858EFF9376 /* char_01_base.png */; };
+		93450D8D5F22BAA07A6F22C3 /* char_07_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 391E23286280CBF88E16B984 /* char_07_worried.png */; };
+		94112294E8FD68405EE4957B /* char_02_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 180F509605FEA295168B8C74 /* char_02_select.png */; };
+		95179B797773DF1CCB9EFA9D /* char_14_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = BB7A57D3D266ECA798127C80 /* char_14_skill.png */; };
+		9517B61EAE3CDD976FF5CD5A /* char_04_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = CF6F14DA3AA1411FDE322815 /* char_04_skill.png */; };
+		95721FB9B666B823EF459D92 /* char_02_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E8F28C2C4478ED7225C8336 /* char_02_base.png */; };
+		9816647B2D735AFA23C14530 /* char_10_base.png in Resources */ = {isa = PBXBuildFile; fileRef = EE8E31ABE5A3FB5950B2EB2C /* char_10_base.png */; };
+		9828799F38DE6B1B5718642F /* char_12_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 323735AAC140D6DBFC5DCBBD /* char_12_base.png */; };
+		994AD962F3AB1C02083590B9 /* char_02_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 34FD380675096E53B6D92612 /* char_02_happy.png */; };
+		9A4A1BE7D6080CFAB6885C96 /* char_07_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 673E060E6D68F7FC365C258B /* char_07_victory.png */; };
+		9CD9D65B3472F3BC5F2CBAAD /* DataLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAD837CD62BE228D44B17169 /* DataLoader.swift */; };
+		9CE4ADB1DA3EBD0EF8F4C4ED /* char_13_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = F28E092E70878E23F05049FD /* char_13_skill.png */; };
+		9EDCC996DDD9498A91ABA8FC /* char_08_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C1F60467D873F0DE9FA4D55 /* char_08_skill.png */; };
+		A04554C5196C8D5542B50DFB /* char_11_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = AEC8A652A7FD45FE7643F2A3 /* char_11_awakening.png */; };
+		A26D5661DA459B0C0C9C15B6 /* char_04_select.png in Resources */ = {isa = PBXBuildFile; fileRef = DC2FE7301E0E935E7F922E7F /* char_04_select.png */; };
+		A28B7A7B3731E6DDCA21D4DC /* char_09_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 624A1255671EC206F1401F46 /* char_09_happy.png */; };
+		A29DE739C192D4C5D40F64D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4AE7C0B69372B454B6584092 /* Foundation.framework */; };
+		A2B03ECC6228E3190FABF1C8 /* char_06_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 3A36D4D3F98E9ACBA7F15049 /* char_06_idle.png */; };
+		A2B1D244EFB57683563DB722 /* char_08_base.png in Resources */ = {isa = PBXBuildFile; fileRef = 3536761E04F81F16F5E39CCA /* char_08_base.png */; };
+		A447BC0A245F9CDD4A15450C /* char_02_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A923B11741D5508352F1F7A /* char_02_attack.png */; };
+		A609D301B2BD48D6D4A9DC9F /* char_11_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = AEF9C8D1D0FB2AD5CA74CA98 /* char_11_defeat.png */; };
+		A764640C9FF38DCBBD4A6E01 /* char_07_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = B910145DD0C0B13F3B9D640A /* char_07_skill.png */; };
+		A829DB1E455C580B66318D62 /* char_04_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 467499B164DA97759CCEBC8A /* char_04_victory.png */; };
+		A93044267F99C35670C86F6A /* char_12_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 587B893C5F5048084BDF6406 /* char_12_bond.png */; };
+		AA792C947B4F6F1B3D18F3A1 /* char_01_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 37A4B014342237FE7C4D5448 /* char_01_idle.png */; };
+		AAA3684423D571F0C2055F83 /* char_13_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 19F048CFF0B275EC49031A10 /* char_13_worried.png */; };
+		B11F343AE7BFD0D949E62EFF /* char_04_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 29E9565030AA9669A06D1838 /* char_04_idle.png */; };
+		B195AF3959B3818E49210C29 /* char_06_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 223EBF87291B702BDC6D9C61 /* char_06_attack.png */; };
+		B2A20C51C7D94DD5118136F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62527130F4F2D485036CAA08 /* ContentView.swift */; };
+		B5411C9E5C5EF65AEDC9661B /* char_12_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D235BA868BAD985B5391EB0 /* char_12_happy.png */; };
+		B5BA18AAC31D447ADA4028CA /* char_09_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FC06C5AE4235D88886F21BB /* char_09_attack.png */; };
+		B6B7F5A232874DC12675C78C /* char_02_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = BAA88519A41A65042CAC7641 /* char_02_skill.png */; };
+		B8F53CDCD3D7C142899BAFA7 /* char_11_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = F417C871609D4DDBFBF5DA25 /* char_11_skill.png */; };
+		B94160EDBBFC23DC54824CAD /* char_08_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = C8B78F5D745A5533C8A67AD1 /* char_08_attack.png */; };
+		BA8140A0D316A59DEA003462 /* char_02_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 31394900D8CBA595783F0587 /* char_02_victory.png */; };
+		BC4605CCF6CEA2CE2D9D7636 /* char_08_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 6545D30611ED3BC9F71FA262 /* char_08_happy.png */; };
+		BDABA3EFD2C6B0558FD7E05D /* char_14_select.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C43BA7CEF117A0BA2D3423 /* char_14_select.png */; };
+		C1423082853473128AF82954 /* char_04_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = BFB333546CAD3294B9BCECCB /* char_04_worried.png */; };
+		C34AEAAE94E6648A72D96C8B /* char_05_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D00FDB23AB0A3288B4DB733 /* char_05_skill.png */; };
+		C3F04FEC23AD3F0438CAC8F2 /* char_06_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = CDA5CE666EF261FD89732B82 /* char_06_worried.png */; };
+		C4B5049E398A1866126FDDC2 /* char_06_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = B077941C1EA2BEDA78B94C5A /* char_06_defeat.png */; };
+		C6D169F9EE3B6E4C5FA1077D /* char_08_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DA393CB6C6B98873A9547A5 /* char_08_awakening.png */; };
+		C733A3C9341A65BDBC7BC082 /* char_02_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BC1B582BD7A47EEAE74F727 /* char_02_bond.png */; };
+		C74DB22AD0A39D82C222816B /* char_11_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 06F9809F93214A47AD167186 /* char_11_select.png */; };
+		CA89D9791F9861B05817D21E /* char_11_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = DE388099993E98FF73698AFA /* char_11_victory.png */; };
+		CB9B3471AAE4B06620C1DDC1 /* char_06_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 9239516E69600C20C381D47F /* char_06_victory.png */; };
+		CC1675C95813050B28F859FB /* SaveData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846C018A9A7BBC7A9C52F2C2 /* SaveData.swift */; };
+		CD9A614728C063CE6BE98B42 /* char_14_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = A406B46CEDFFB0297FE43B02 /* char_14_attack.png */; };
+		D14D8C9F3D8144E5124CB791 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F953BDEBD3A891FEA8A61C /* GameViewModel.swift */; };
+		D5AD03F0FD168B784253BC0B /* char_14_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB92673459413EE89E62E18 /* char_14_happy.png */; };
+		D919C23A9987E69A8DD2B5FC /* char_06_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 27EBAB3CDAC48FF19DDA7FE6 /* char_06_happy.png */; };
+		D9ABA55C53173CC6FD0C9103 /* char_13_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 751E088C220BC4748B4C5E05 /* char_13_defeat.png */; };
+		DA6445E4030F737FAB42478F /* char_09_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = FC59940610D82AF5627585E2 /* char_09_skill.png */; };
+		DAA81F16FF15E47CA1C6AA40 /* char_09_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = F83AD07644598683A0FF6171 /* char_09_worried.png */; };
+		DB29C44AB92490461CC7ABBC /* char_08_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = A1CFD2797AFE33E1A2ECB5A4 /* char_08_idle.png */; };
+		DB50A727D6B0A723771B41EA /* char_14_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 88B547EEAF518FC02A90D2D7 /* char_14_worried.png */; };
+		DC6F50ABF4147101CBCD07F3 /* MatchFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA65EAE1E46749A6D76E2A8 /* MatchFlow.swift */; };
+		DCA7ED6392BED17AB18EDC98 /* char_10_skill.png in Resources */ = {isa = PBXBuildFile; fileRef = 608508E12363818AE48C8FA3 /* char_10_skill.png */; };
+		DDEB53696E8ED74E3F741020 /* char_12_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 79DD7B0A90ED384E2A21F52F /* char_12_select.png */; };
+		E04E3EA3A35AAA40D6557C2D /* char_10_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = B51B24132B711447510C2C73 /* char_10_victory.png */; };
+		E43148EC5E619865E8FC988F /* char_14_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 2571DB9359CC1AEFF0767250 /* char_14_defeat.png */; };
+		E46B8646601CA654F0E1AD1B /* char_01_select.png in Resources */ = {isa = PBXBuildFile; fileRef = CEBD625A9D444FADCC639270 /* char_01_select.png */; };
+		E5FDC143B32CBF1C4D2A2496 /* char_09_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 60090CDD92E0A2C173DAE0AB /* char_09_select.png */; };
+		E75FDBEB51590480D6B23E76 /* char_03_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 3EA12E4E4440D9F90F6D3B0B /* char_03_worried.png */; };
+		E856C142DB82AEB1EB03FA87 /* char_13_happy.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F01962F6B8E6ED717ABCCD4 /* char_13_happy.png */; };
+		EADD746917E731C358B1458B /* char_07_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 47A896BBD5DDAF054E410C0B /* char_07_attack.png */; };
+		ED1F4A41510AA92154181C35 /* char_06_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 0A1E63980F15A7EB2F6CA0DE /* char_06_select.png */; };
+		ED6C4CB77B9F686B94574BE9 /* char_13_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 6CFB585A8C9791E511DC82DB /* char_13_bond.png */; };
+		EEEA87266DED715C302006DD /* char_01_victory.png in Resources */ = {isa = PBXBuildFile; fileRef = 28F5F335E6C7DB95B7E72CC0 /* char_01_victory.png */; };
+		EF2F6E32E38F812C666E77EA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F202D0F612C9588C87CCE4 /* Models.swift */; };
+		F544093758B5EFA194F4EB59 /* char_03_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 33B7AE2B02F3E5DD58519E54 /* char_03_idle.png */; };
+		F58B631F1F08735EC81E744E /* char_06_awakening.png in Resources */ = {isa = PBXBuildFile; fileRef = 9582B668464ED34B32C75C5E /* char_06_awakening.png */; };
+		F77A93CC1373798D097B0316 /* char_03_select.png in Resources */ = {isa = PBXBuildFile; fileRef = 3330A6C4C72AFD06BB64B67B /* char_03_select.png */; };
+		F86085F66DE525C0B56EB833 /* char_07_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 9089CFA4838415A0730F5A40 /* char_07_idle.png */; };
+		F9C6D01EBAFA21C637205029 /* char_11_idle.png in Resources */ = {isa = PBXBuildFile; fileRef = 91ED4440C1B15DF8508F76EF /* char_11_idle.png */; };
+		FA14B7062D7ECB8C94879462 /* char_08_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 7B503670E25E19A23DDCC60E /* char_08_bond.png */; };
+		FAF0265C9085BE260AB107B3 /* ShichijinCPU.swift in Sources */ = {isa = PBXBuildFile; fileRef = E330C984ED647347E3347549 /* ShichijinCPU.swift */; };
+		FC414B233CF9942A018B957C /* char_10_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = FD9EA73428622236B8B0CB8B /* char_10_attack.png */; };
+		FF1EEA35A957744A4B3CB61A /* char_11_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D790880C45D1E49502B5AAD /* char_11_worried.png */; };
+		FFA8F97DA1BD8964C70E5F3E /* char_03_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 554ECA2E18B04597EC9819DC /* char_03_attack.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01DCFA360CF6F898C4FEE523 /* char_02_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_worried.png; path = App/Resources/Characters/char_02_worried.png; sourceTree = "<group>"; };
+		0567D488E5B9B80C71416ACB /* char_03_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_defeat.png; path = App/Resources/Characters/char_03_defeat.png; sourceTree = "<group>"; };
+		06F9809F93214A47AD167186 /* char_11_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_select.png; path = App/Resources/Characters/char_11_select.png; sourceTree = "<group>"; };
+		07A5E1B51BE861CBE36F09D6 /* char_05_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_idle.png; path = App/Resources/Characters/char_05_idle.png; sourceTree = "<group>"; };
+		0A1E63980F15A7EB2F6CA0DE /* char_06_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_select.png; path = App/Resources/Characters/char_06_select.png; sourceTree = "<group>"; };
+		0B993E3A49B24B99520EAAE5 /* char_01_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_awakening.png; path = App/Resources/Characters/char_01_awakening.png; sourceTree = "<group>"; };
+		0C1C89833EF3A6DC6A9289FA /* char_09_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_base.png; path = App/Resources/Characters/char_09_base.png; sourceTree = "<group>"; };
+		0CB9B7575CFB3C27BBC85F6B /* char_06_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_skill.png; path = App/Resources/Characters/char_06_skill.png; sourceTree = "<group>"; };
+		14690CC2CECCD1649548C558 /* char_01_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_skill.png; path = App/Resources/Characters/char_01_skill.png; sourceTree = "<group>"; };
+		180F509605FEA295168B8C74 /* char_02_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_select.png; path = App/Resources/Characters/char_02_select.png; sourceTree = "<group>"; };
+		19F048CFF0B275EC49031A10 /* char_13_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_worried.png; path = App/Resources/Characters/char_13_worried.png; sourceTree = "<group>"; };
+		1A5CD33B67D7FB3073890571 /* CPU_OPPONENTS.json */ = {isa = PBXFileReference; includeInIndex = 1; name = CPU_OPPONENTS.json; path = ../outputs/senki_gungi/CPU_OPPONENTS.json; sourceTree = "<group>"; };
+		1B674B37FF8E55E6C8DB7ECF /* char_14_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_awakening.png; path = App/Resources/Characters/char_14_awakening.png; sourceTree = "<group>"; };
+		1C5363ED5341182879E120EB /* char_07_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_defeat.png; path = App/Resources/Characters/char_07_defeat.png; sourceTree = "<group>"; };
+		1C7068323E5633C7D5A370DA /* char_10_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_awakening.png; path = App/Resources/Characters/char_10_awakening.png; sourceTree = "<group>"; };
+		1D235BA868BAD985B5391EB0 /* char_12_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_happy.png; path = App/Resources/Characters/char_12_happy.png; sourceTree = "<group>"; };
+		1D33D321BED38563E190E11C /* char_12_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_skill.png; path = App/Resources/Characters/char_12_skill.png; sourceTree = "<group>"; };
+		1DD1087D43A41A291B558046 /* char_07_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_awakening.png; path = App/Resources/Characters/char_07_awakening.png; sourceTree = "<group>"; };
+		1FC06C5AE4235D88886F21BB /* char_09_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_attack.png; path = App/Resources/Characters/char_09_attack.png; sourceTree = "<group>"; };
+		1FDFFE045EE584D340F5B4C1 /* char_05_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_attack.png; path = App/Resources/Characters/char_05_attack.png; sourceTree = "<group>"; };
+		20350DE0070FC328773E259C /* char_03_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_awakening.png; path = App/Resources/Characters/char_03_awakening.png; sourceTree = "<group>"; };
+		20373C8160983E466C535F3C /* char_04_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_base.png; path = App/Resources/Characters/char_04_base.png; sourceTree = "<group>"; };
+		223EBF87291B702BDC6D9C61 /* char_06_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_attack.png; path = App/Resources/Characters/char_06_attack.png; sourceTree = "<group>"; };
+		22B06AD7DFE395E7D071CFB5 /* char_02_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_awakening.png; path = App/Resources/Characters/char_02_awakening.png; sourceTree = "<group>"; };
+		24D0661F5DBA78762D6E5E53 /* char_07_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_bond.png; path = App/Resources/Characters/char_07_bond.png; sourceTree = "<group>"; };
+		254D7D11B46DD13E4A0E227B /* char_01_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_worried.png; path = App/Resources/Characters/char_01_worried.png; sourceTree = "<group>"; };
+		2571DB9359CC1AEFF0767250 /* char_14_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_defeat.png; path = App/Resources/Characters/char_14_defeat.png; sourceTree = "<group>"; };
+		27EBAB3CDAC48FF19DDA7FE6 /* char_06_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_happy.png; path = App/Resources/Characters/char_06_happy.png; sourceTree = "<group>"; };
+		289753658704F2E7A1CF4631 /* char_01_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_bond.png; path = App/Resources/Characters/char_01_bond.png; sourceTree = "<group>"; };
+		28A9C1174D0FA9CC5C5729BA /* char_13_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_base.png; path = App/Resources/Characters/char_13_base.png; sourceTree = "<group>"; };
+		28F5F335E6C7DB95B7E72CC0 /* char_01_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_victory.png; path = App/Resources/Characters/char_01_victory.png; sourceTree = "<group>"; };
+		29E9565030AA9669A06D1838 /* char_04_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_idle.png; path = App/Resources/Characters/char_04_idle.png; sourceTree = "<group>"; };
+		2BC1B582BD7A47EEAE74F727 /* char_02_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_bond.png; path = App/Resources/Characters/char_02_bond.png; sourceTree = "<group>"; };
+		2D60578D89FB3EA7EE5DBCF5 /* char_13_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_victory.png; path = App/Resources/Characters/char_13_victory.png; sourceTree = "<group>"; };
+		2E60C370909F15BDF6D59BB4 /* char_11_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_attack.png; path = App/Resources/Characters/char_11_attack.png; sourceTree = "<group>"; };
+		31394900D8CBA595783F0587 /* char_02_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_victory.png; path = App/Resources/Characters/char_02_victory.png; sourceTree = "<group>"; };
+		323735AAC140D6DBFC5DCBBD /* char_12_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_base.png; path = App/Resources/Characters/char_12_base.png; sourceTree = "<group>"; };
+		32740B11F06907F97AC57A57 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = App/Resources/Assets.xcassets; sourceTree = "<group>"; };
+		3330A6C4C72AFD06BB64B67B /* char_03_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_select.png; path = App/Resources/Characters/char_03_select.png; sourceTree = "<group>"; };
+		33B7AE2B02F3E5DD58519E54 /* char_03_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_idle.png; path = App/Resources/Characters/char_03_idle.png; sourceTree = "<group>"; };
+		34FD380675096E53B6D92612 /* char_02_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_happy.png; path = App/Resources/Characters/char_02_happy.png; sourceTree = "<group>"; };
+		3536761E04F81F16F5E39CCA /* char_08_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_base.png; path = App/Resources/Characters/char_08_base.png; sourceTree = "<group>"; };
+		358C259386E7315D1A72A5FF /* char_08_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_defeat.png; path = App/Resources/Characters/char_08_defeat.png; sourceTree = "<group>"; };
+		35D177C33ED88C858EFF9376 /* char_01_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_base.png; path = App/Resources/Characters/char_01_base.png; sourceTree = "<group>"; };
+		37A4B014342237FE7C4D5448 /* char_01_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_idle.png; path = App/Resources/Characters/char_01_idle.png; sourceTree = "<group>"; };
+		391E23286280CBF88E16B984 /* char_07_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_worried.png; path = App/Resources/Characters/char_07_worried.png; sourceTree = "<group>"; };
+		3978CE6C69044883D876FC5D /* char_09_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_defeat.png; path = App/Resources/Characters/char_09_defeat.png; sourceTree = "<group>"; };
+		3A36D4D3F98E9ACBA7F15049 /* char_06_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_idle.png; path = App/Resources/Characters/char_06_idle.png; sourceTree = "<group>"; };
+		3A73EBF15621147A0FB80738 /* SenkiGungiApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SenkiGungiApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E8F28C2C4478ED7225C8336 /* char_02_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_base.png; path = App/Resources/Characters/char_02_base.png; sourceTree = "<group>"; };
+		3EA12E4E4440D9F90F6D3B0B /* char_03_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_worried.png; path = App/Resources/Characters/char_03_worried.png; sourceTree = "<group>"; };
+		3F23C8B717DDD6468B0D7255 /* char_07_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_select.png; path = App/Resources/Characters/char_07_select.png; sourceTree = "<group>"; };
+		3FAE22B644578F3D97148C5B /* char_14_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_bond.png; path = App/Resources/Characters/char_14_bond.png; sourceTree = "<group>"; };
+		467499B164DA97759CCEBC8A /* char_04_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_victory.png; path = App/Resources/Characters/char_04_victory.png; sourceTree = "<group>"; };
+		46CD9BF87FC721451F6B8C1A /* char_12_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_awakening.png; path = App/Resources/Characters/char_12_awakening.png; sourceTree = "<group>"; };
+		47A896BBD5DDAF054E410C0B /* char_07_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_attack.png; path = App/Resources/Characters/char_07_attack.png; sourceTree = "<group>"; };
+		4AE7C0B69372B454B6584092 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		4C917B1528C166E597F0C080 /* char_03_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_bond.png; path = App/Resources/Characters/char_03_bond.png; sourceTree = "<group>"; };
+		4DA393CB6C6B98873A9547A5 /* char_08_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_awakening.png; path = App/Resources/Characters/char_08_awakening.png; sourceTree = "<group>"; };
+		4DB92673459413EE89E62E18 /* char_14_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_happy.png; path = App/Resources/Characters/char_14_happy.png; sourceTree = "<group>"; };
+		4F62BA5EE20FABF1AB89236F /* char_01_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_happy.png; path = App/Resources/Characters/char_01_happy.png; sourceTree = "<group>"; };
+		4F95FBFD2E1A6732720C33DB /* char_05_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_base.png; path = App/Resources/Characters/char_05_base.png; sourceTree = "<group>"; };
+		554ECA2E18B04597EC9819DC /* char_03_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_attack.png; path = App/Resources/Characters/char_03_attack.png; sourceTree = "<group>"; };
+		587B893C5F5048084BDF6406 /* char_12_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_bond.png; path = App/Resources/Characters/char_12_bond.png; sourceTree = "<group>"; };
+		5B7B475D95483B365CB6C7CB /* char_09_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_awakening.png; path = App/Resources/Characters/char_09_awakening.png; sourceTree = "<group>"; };
+		60090CDD92E0A2C173DAE0AB /* char_09_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_select.png; path = App/Resources/Characters/char_09_select.png; sourceTree = "<group>"; };
+		6065BAF5D450042D3A5EA07F /* char_04_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_defeat.png; path = App/Resources/Characters/char_04_defeat.png; sourceTree = "<group>"; };
+		608508E12363818AE48C8FA3 /* char_10_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_skill.png; path = App/Resources/Characters/char_10_skill.png; sourceTree = "<group>"; };
+		6184AE012F076587DD3F086C /* char_07_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_base.png; path = App/Resources/Characters/char_07_base.png; sourceTree = "<group>"; };
+		624A1255671EC206F1401F46 /* char_09_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_happy.png; path = App/Resources/Characters/char_09_happy.png; sourceTree = "<group>"; };
+		62527130F4F2D485036CAA08 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = App/ContentView.swift; sourceTree = "<group>"; };
+		627689E51CCF96B58EFFF79A /* SenkiGungiApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SenkiGungiApp.swift; path = App/SenkiGungiApp.swift; sourceTree = "<group>"; };
+		637EDFEB4435C2BF76A3456F /* char_05_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_happy.png; path = App/Resources/Characters/char_05_happy.png; sourceTree = "<group>"; };
+		6545D30611ED3BC9F71FA262 /* char_08_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_happy.png; path = App/Resources/Characters/char_08_happy.png; sourceTree = "<group>"; };
+		656F598A1503A6156C675EC4 /* char_08_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_victory.png; path = App/Resources/Characters/char_08_victory.png; sourceTree = "<group>"; };
+		66F8B07CEEC4220F301D6F2D /* char_11_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_base.png; path = App/Resources/Characters/char_11_base.png; sourceTree = "<group>"; };
+		673E060E6D68F7FC365C258B /* char_07_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_victory.png; path = App/Resources/Characters/char_07_victory.png; sourceTree = "<group>"; };
+		68AA6F6DDCAF0EEDE8818D3D /* char_04_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_bond.png; path = App/Resources/Characters/char_04_bond.png; sourceTree = "<group>"; };
+		6C846805EC044922F311F9D6 /* char_12_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_defeat.png; path = App/Resources/Characters/char_12_defeat.png; sourceTree = "<group>"; };
+		6CFB585A8C9791E511DC82DB /* char_13_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_bond.png; path = App/Resources/Characters/char_13_bond.png; sourceTree = "<group>"; };
+		6D790880C45D1E49502B5AAD /* char_11_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_worried.png; path = App/Resources/Characters/char_11_worried.png; sourceTree = "<group>"; };
+		6F01962F6B8E6ED717ABCCD4 /* char_13_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_happy.png; path = App/Resources/Characters/char_13_happy.png; sourceTree = "<group>"; };
+		6F0E167C75958B9C01054F15 /* char_05_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_awakening.png; path = App/Resources/Characters/char_05_awakening.png; sourceTree = "<group>"; };
+		72281A7EEB947179F3BE4219 /* char_12_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_worried.png; path = App/Resources/Characters/char_12_worried.png; sourceTree = "<group>"; };
+		751E088C220BC4748B4C5E05 /* char_13_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_defeat.png; path = App/Resources/Characters/char_13_defeat.png; sourceTree = "<group>"; };
+		79DD7B0A90ED384E2A21F52F /* char_12_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_select.png; path = App/Resources/Characters/char_12_select.png; sourceTree = "<group>"; };
+		7A923B11741D5508352F1F7A /* char_02_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_attack.png; path = App/Resources/Characters/char_02_attack.png; sourceTree = "<group>"; };
+		7B503670E25E19A23DDCC60E /* char_08_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_bond.png; path = App/Resources/Characters/char_08_bond.png; sourceTree = "<group>"; };
+		7EA47E457387425FED096C21 /* char_05_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_select.png; path = App/Resources/Characters/char_05_select.png; sourceTree = "<group>"; };
+		7FAA3CD2C91F7BE29D71AC57 /* char_13_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_select.png; path = App/Resources/Characters/char_13_select.png; sourceTree = "<group>"; };
+		846C018A9A7BBC7A9C52F2C2 /* SaveData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SaveData.swift; path = ../SenkiGungiCore/Sources/SenkiGungiCore/SaveData.swift; sourceTree = "<group>"; };
+		88B547EEAF518FC02A90D2D7 /* char_14_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_worried.png; path = App/Resources/Characters/char_14_worried.png; sourceTree = "<group>"; };
+		8EE7DF14E8E1BB3A9D151CB6 /* char_13_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_idle.png; path = App/Resources/Characters/char_13_idle.png; sourceTree = "<group>"; };
+		8EEC218C7D1DA46D5D0C7F6D /* char_05_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_defeat.png; path = App/Resources/Characters/char_05_defeat.png; sourceTree = "<group>"; };
+		9089CFA4838415A0730F5A40 /* char_07_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_idle.png; path = App/Resources/Characters/char_07_idle.png; sourceTree = "<group>"; };
+		91ED4440C1B15DF8508F76EF /* char_11_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_idle.png; path = App/Resources/Characters/char_11_idle.png; sourceTree = "<group>"; };
+		922F9471D1E71957CAB0C67E /* char_10_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_defeat.png; path = App/Resources/Characters/char_10_defeat.png; sourceTree = "<group>"; };
+		9239516E69600C20C381D47F /* char_06_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_victory.png; path = App/Resources/Characters/char_06_victory.png; sourceTree = "<group>"; };
+		93DC27AE6B69A7118AA1F1DA /* char_10_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_select.png; path = App/Resources/Characters/char_10_select.png; sourceTree = "<group>"; };
+		9582B668464ED34B32C75C5E /* char_06_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_awakening.png; path = App/Resources/Characters/char_06_awakening.png; sourceTree = "<group>"; };
+		98F557886355B20ED8F599A4 /* TACTICAL_DIALOGUE.json */ = {isa = PBXFileReference; includeInIndex = 1; name = TACTICAL_DIALOGUE.json; path = ../outputs/senki_gungi/game_design/TACTICAL_DIALOGUE.json; sourceTree = "<group>"; };
+		9C1F60467D873F0DE9FA4D55 /* char_08_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_skill.png; path = App/Resources/Characters/char_08_skill.png; sourceTree = "<group>"; };
+		9D00FDB23AB0A3288B4DB733 /* char_05_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_skill.png; path = App/Resources/Characters/char_05_skill.png; sourceTree = "<group>"; };
+		A0A360818EFA68993CD00D17 /* char_01_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_defeat.png; path = App/Resources/Characters/char_01_defeat.png; sourceTree = "<group>"; };
+		A1CFD2797AFE33E1A2ECB5A4 /* char_08_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_idle.png; path = App/Resources/Characters/char_08_idle.png; sourceTree = "<group>"; };
+		A2F202D0F612C9588C87CCE4 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Models.swift; path = ../SenkiGungiCore/Sources/SenkiGungiCore/Models.swift; sourceTree = "<group>"; };
+		A355F90718B333774D863305 /* char_03_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_skill.png; path = App/Resources/Characters/char_03_skill.png; sourceTree = "<group>"; };
+		A406B46CEDFFB0297FE43B02 /* char_14_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_attack.png; path = App/Resources/Characters/char_14_attack.png; sourceTree = "<group>"; };
+		A629E60038AFE72D23A2FAE8 /* char_02_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_idle.png; path = App/Resources/Characters/char_02_idle.png; sourceTree = "<group>"; };
+		A6773ECBBC1E1032B283663F /* char_12_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_idle.png; path = App/Resources/Characters/char_12_idle.png; sourceTree = "<group>"; };
+		A6CC7B6B8E1A8C31C49A56AD /* char_03_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_happy.png; path = App/Resources/Characters/char_03_happy.png; sourceTree = "<group>"; };
+		A9B3B7A40611020E00DB1953 /* char_10_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_worried.png; path = App/Resources/Characters/char_10_worried.png; sourceTree = "<group>"; };
+		AA0D197DD777606B5A31997D /* char_05_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_victory.png; path = App/Resources/Characters/char_05_victory.png; sourceTree = "<group>"; };
+		AEC8A652A7FD45FE7643F2A3 /* char_11_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_awakening.png; path = App/Resources/Characters/char_11_awakening.png; sourceTree = "<group>"; };
+		AECB7C7E0EC8EA319FDCCEBD /* char_10_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_idle.png; path = App/Resources/Characters/char_10_idle.png; sourceTree = "<group>"; };
+		AEF9C8D1D0FB2AD5CA74CA98 /* char_11_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_defeat.png; path = App/Resources/Characters/char_11_defeat.png; sourceTree = "<group>"; };
+		AF3782F7BCCB46F5B1A0FD80 /* PlaytestExport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PlaytestExport.swift; path = App/PlaytestExport.swift; sourceTree = "<group>"; };
+		AF7D33A276E499D1A01550C5 /* char_06_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_bond.png; path = App/Resources/Characters/char_06_bond.png; sourceTree = "<group>"; };
+		B077941C1EA2BEDA78B94C5A /* char_06_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_defeat.png; path = App/Resources/Characters/char_06_defeat.png; sourceTree = "<group>"; };
+		B51B24132B711447510C2C73 /* char_10_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_victory.png; path = App/Resources/Characters/char_10_victory.png; sourceTree = "<group>"; };
+		B5E3DB80F8A7E861AFC8F39C /* char_03_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_base.png; path = App/Resources/Characters/char_03_base.png; sourceTree = "<group>"; };
+		B6CEE1337A7E940010419408 /* char_11_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_happy.png; path = App/Resources/Characters/char_11_happy.png; sourceTree = "<group>"; };
+		B8AB9166071F50B480097192 /* char_04_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_happy.png; path = App/Resources/Characters/char_04_happy.png; sourceTree = "<group>"; };
+		B910145DD0C0B13F3B9D640A /* char_07_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_skill.png; path = App/Resources/Characters/char_07_skill.png; sourceTree = "<group>"; };
+		BAA88519A41A65042CAC7641 /* char_02_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_skill.png; path = App/Resources/Characters/char_02_skill.png; sourceTree = "<group>"; };
+		BB7A57D3D266ECA798127C80 /* char_14_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_skill.png; path = App/Resources/Characters/char_14_skill.png; sourceTree = "<group>"; };
+		BCFBE2928680400A7B333AE8 /* char_04_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_attack.png; path = App/Resources/Characters/char_04_attack.png; sourceTree = "<group>"; };
+		BD3F8762A4231D6261DFDA08 /* char_10_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_bond.png; path = App/Resources/Characters/char_10_bond.png; sourceTree = "<group>"; };
+		BFB333546CAD3294B9BCECCB /* char_04_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_worried.png; path = App/Resources/Characters/char_04_worried.png; sourceTree = "<group>"; };
+		C0C43BA7CEF117A0BA2D3423 /* char_14_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_select.png; path = App/Resources/Characters/char_14_select.png; sourceTree = "<group>"; };
+		C112989B10E609A774DEE622 /* char_09_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_idle.png; path = App/Resources/Characters/char_09_idle.png; sourceTree = "<group>"; };
+		C8B78F5D745A5533C8A67AD1 /* char_08_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_attack.png; path = App/Resources/Characters/char_08_attack.png; sourceTree = "<group>"; };
+		CB7AFFD975D5EA6104AB0BCE /* char_05_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_worried.png; path = App/Resources/Characters/char_05_worried.png; sourceTree = "<group>"; };
+		CBC0D672DBEDC33D5E306054 /* char_09_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_victory.png; path = App/Resources/Characters/char_09_victory.png; sourceTree = "<group>"; };
+		CC6A47FEA022C8EB6CB5C993 /* char_01_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_attack.png; path = App/Resources/Characters/char_01_attack.png; sourceTree = "<group>"; };
+		CC90C551E110D843CD00F319 /* char_09_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_bond.png; path = App/Resources/Characters/char_09_bond.png; sourceTree = "<group>"; };
+		CDA5CE666EF261FD89732B82 /* char_06_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_worried.png; path = App/Resources/Characters/char_06_worried.png; sourceTree = "<group>"; };
+		CE4370A284D9AF937C4FBC8D /* char_02_defeat.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_defeat.png; path = App/Resources/Characters/char_02_defeat.png; sourceTree = "<group>"; };
+		CEBD625A9D444FADCC639270 /* char_01_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_01_select.png; path = App/Resources/Characters/char_01_select.png; sourceTree = "<group>"; };
+		CF6F14DA3AA1411FDE322815 /* char_04_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_skill.png; path = App/Resources/Characters/char_04_skill.png; sourceTree = "<group>"; };
+		D1D651862A6A652C09BA4E1F /* char_07_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_07_happy.png; path = App/Resources/Characters/char_07_happy.png; sourceTree = "<group>"; };
+		D1F953BDEBD3A891FEA8A61C /* GameViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GameViewModel.swift; path = App/GameViewModel.swift; sourceTree = "<group>"; };
+		D2F20536D80EDB818696ED29 /* char_13_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_attack.png; path = App/Resources/Characters/char_13_attack.png; sourceTree = "<group>"; };
+		D3C1747EA0470247F47DFC60 /* char_14_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_base.png; path = App/Resources/Characters/char_14_base.png; sourceTree = "<group>"; };
+		D7D8465B5CBA8BF6C0B65BEC /* RuleReferenceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RuleReferenceView.swift; path = App/RuleReferenceView.swift; sourceTree = "<group>"; };
+		DC2FE7301E0E935E7F922E7F /* char_04_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_select.png; path = App/Resources/Characters/char_04_select.png; sourceTree = "<group>"; };
+		DDDF4BA37D585CB45A4CC794 /* char_12_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_attack.png; path = App/Resources/Characters/char_12_attack.png; sourceTree = "<group>"; };
+		DE388099993E98FF73698AFA /* char_11_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_victory.png; path = App/Resources/Characters/char_11_victory.png; sourceTree = "<group>"; };
+		DEB74638ED3E361CA24650A6 /* char_11_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_bond.png; path = App/Resources/Characters/char_11_bond.png; sourceTree = "<group>"; };
+		E0C640CA7CCDB4B4E7BCD2D5 /* char_03_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_03_victory.png; path = App/Resources/Characters/char_03_victory.png; sourceTree = "<group>"; };
+		E330C984ED647347E3347549 /* ShichijinCPU.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShichijinCPU.swift; path = ../SenkiGungiCore/Sources/SenkiGungiCore/ShichijinCPU.swift; sourceTree = "<group>"; };
+		E625DEB39C05D6EFF3C2FD4A /* char_14_idle.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_idle.png; path = App/Resources/Characters/char_14_idle.png; sourceTree = "<group>"; };
+		EAD837CD62BE228D44B17169 /* DataLoader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DataLoader.swift; path = ../SenkiGungiCore/Sources/SenkiGungiCore/DataLoader.swift; sourceTree = "<group>"; };
+		ECB31A66871267ADA9240096 /* char_13_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_awakening.png; path = App/Resources/Characters/char_13_awakening.png; sourceTree = "<group>"; };
+		EE8E31ABE5A3FB5950B2EB2C /* char_10_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_base.png; path = App/Resources/Characters/char_10_base.png; sourceTree = "<group>"; };
+		F01005D6885A8958ECB5E05E /* ShichijinRules.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShichijinRules.swift; path = ../SenkiGungiCore/Sources/SenkiGungiCore/ShichijinRules.swift; sourceTree = "<group>"; };
+		F173B3389D39ABF75397F811 /* CHARACTER_DIALOGUE.json */ = {isa = PBXFileReference; includeInIndex = 1; name = CHARACTER_DIALOGUE.json; path = ../outputs/senki_gungi/game_design/CHARACTER_DIALOGUE.json; sourceTree = "<group>"; };
+		F1F5679B212C315FD81A9C09 /* char_04_awakening.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_04_awakening.png; path = App/Resources/Characters/char_04_awakening.png; sourceTree = "<group>"; };
+		F28E092E70878E23F05049FD /* char_13_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_13_skill.png; path = App/Resources/Characters/char_13_skill.png; sourceTree = "<group>"; };
+		F2E2896519E66C9DF54FA19D /* char_10_happy.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_happy.png; path = App/Resources/Characters/char_10_happy.png; sourceTree = "<group>"; };
+		F3882658A41CA75CE2B47AD2 /* char_14_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_14_victory.png; path = App/Resources/Characters/char_14_victory.png; sourceTree = "<group>"; };
+		F417C871609D4DDBFBF5DA25 /* char_11_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_11_skill.png; path = App/Resources/Characters/char_11_skill.png; sourceTree = "<group>"; };
+		F67FDDCF1E88E6FB73B8D2B9 /* char_08_select.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_select.png; path = App/Resources/Characters/char_08_select.png; sourceTree = "<group>"; };
+		F83AD07644598683A0FF6171 /* char_09_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_worried.png; path = App/Resources/Characters/char_09_worried.png; sourceTree = "<group>"; };
+		F8D82C23DD915DED7F2AFAF8 /* char_08_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_08_worried.png; path = App/Resources/Characters/char_08_worried.png; sourceTree = "<group>"; };
+		FC59940610D82AF5627585E2 /* char_09_skill.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_09_skill.png; path = App/Resources/Characters/char_09_skill.png; sourceTree = "<group>"; };
+		FD9EA73428622236B8B0CB8B /* char_10_attack.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_10_attack.png; path = App/Resources/Characters/char_10_attack.png; sourceTree = "<group>"; };
+		FE4EA35F63A9A3E2D09125AA /* char_12_victory.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_12_victory.png; path = App/Resources/Characters/char_12_victory.png; sourceTree = "<group>"; };
+		FE8D4439FBB22DCE8E459149 /* char_05_bond.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_05_bond.png; path = App/Resources/Characters/char_05_bond.png; sourceTree = "<group>"; };
+		FFA65EAE1E46749A6D76E2A8 /* MatchFlow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MatchFlow.swift; path = ../SenkiGungiCore/Sources/SenkiGungiCore/MatchFlow.swift; sourceTree = "<group>"; };
+		FFE39EAEC061A127FF6E4AB8 /* char_06_base.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_06_base.png; path = App/Resources/Characters/char_06_base.png; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D65E6D238C84F920EE946B2F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A29DE739C192D4C5D40F64D1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BAE008FEA15DB40614ADE9B2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				62527130F4F2D485036CAA08 /* ContentView.swift */,
+				D1F953BDEBD3A891FEA8A61C /* GameViewModel.swift */,
+				AF3782F7BCCB46F5B1A0FD80 /* PlaytestExport.swift */,
+				D7D8465B5CBA8BF6C0B65BEC /* RuleReferenceView.swift */,
+				627689E51CCF96B58EFFF79A /* SenkiGungiApp.swift */,
+				EAD837CD62BE228D44B17169 /* DataLoader.swift */,
+				FFA65EAE1E46749A6D76E2A8 /* MatchFlow.swift */,
+				A2F202D0F612C9588C87CCE4 /* Models.swift */,
+				846C018A9A7BBC7A9C52F2C2 /* SaveData.swift */,
+				E330C984ED647347E3347549 /* ShichijinCPU.swift */,
+				F01005D6885A8958ECB5E05E /* ShichijinRules.swift */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		C936D9AD99FFE1206B1F7AF6 = {
+			isa = PBXGroup;
+			children = (
+				CDDEBB799FBEEBA67B1E0487 /* Products */,
+				DBA8E26E368002328C18833A /* Frameworks */,
+				BAE008FEA15DB40614ADE9B2 /* Sources */,
+				E89CA6493F4278C9BF74E41B /* Resources */,
+			);
+			sourceTree = "<group>";
+		};
+		CDDEBB799FBEEBA67B1E0487 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3A73EBF15621147A0FB80738 /* SenkiGungiApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CE57A3C7F646AE5219B56844 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				4AE7C0B69372B454B6584092 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DBA8E26E368002328C18833A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CE57A3C7F646AE5219B56844 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E89CA6493F4278C9BF74E41B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CC6A47FEA022C8EB6CB5C993 /* char_01_attack.png */,
+				0B993E3A49B24B99520EAAE5 /* char_01_awakening.png */,
+				35D177C33ED88C858EFF9376 /* char_01_base.png */,
+				289753658704F2E7A1CF4631 /* char_01_bond.png */,
+				A0A360818EFA68993CD00D17 /* char_01_defeat.png */,
+				4F62BA5EE20FABF1AB89236F /* char_01_happy.png */,
+				37A4B014342237FE7C4D5448 /* char_01_idle.png */,
+				CEBD625A9D444FADCC639270 /* char_01_select.png */,
+				14690CC2CECCD1649548C558 /* char_01_skill.png */,
+				28F5F335E6C7DB95B7E72CC0 /* char_01_victory.png */,
+				254D7D11B46DD13E4A0E227B /* char_01_worried.png */,
+				7A923B11741D5508352F1F7A /* char_02_attack.png */,
+				22B06AD7DFE395E7D071CFB5 /* char_02_awakening.png */,
+				3E8F28C2C4478ED7225C8336 /* char_02_base.png */,
+				2BC1B582BD7A47EEAE74F727 /* char_02_bond.png */,
+				CE4370A284D9AF937C4FBC8D /* char_02_defeat.png */,
+				34FD380675096E53B6D92612 /* char_02_happy.png */,
+				A629E60038AFE72D23A2FAE8 /* char_02_idle.png */,
+				180F509605FEA295168B8C74 /* char_02_select.png */,
+				BAA88519A41A65042CAC7641 /* char_02_skill.png */,
+				31394900D8CBA595783F0587 /* char_02_victory.png */,
+				01DCFA360CF6F898C4FEE523 /* char_02_worried.png */,
+				554ECA2E18B04597EC9819DC /* char_03_attack.png */,
+				20350DE0070FC328773E259C /* char_03_awakening.png */,
+				B5E3DB80F8A7E861AFC8F39C /* char_03_base.png */,
+				4C917B1528C166E597F0C080 /* char_03_bond.png */,
+				0567D488E5B9B80C71416ACB /* char_03_defeat.png */,
+				A6CC7B6B8E1A8C31C49A56AD /* char_03_happy.png */,
+				33B7AE2B02F3E5DD58519E54 /* char_03_idle.png */,
+				3330A6C4C72AFD06BB64B67B /* char_03_select.png */,
+				A355F90718B333774D863305 /* char_03_skill.png */,
+				E0C640CA7CCDB4B4E7BCD2D5 /* char_03_victory.png */,
+				3EA12E4E4440D9F90F6D3B0B /* char_03_worried.png */,
+				BCFBE2928680400A7B333AE8 /* char_04_attack.png */,
+				F1F5679B212C315FD81A9C09 /* char_04_awakening.png */,
+				20373C8160983E466C535F3C /* char_04_base.png */,
+				68AA6F6DDCAF0EEDE8818D3D /* char_04_bond.png */,
+				6065BAF5D450042D3A5EA07F /* char_04_defeat.png */,
+				B8AB9166071F50B480097192 /* char_04_happy.png */,
+				29E9565030AA9669A06D1838 /* char_04_idle.png */,
+				DC2FE7301E0E935E7F922E7F /* char_04_select.png */,
+				CF6F14DA3AA1411FDE322815 /* char_04_skill.png */,
+				467499B164DA97759CCEBC8A /* char_04_victory.png */,
+				BFB333546CAD3294B9BCECCB /* char_04_worried.png */,
+				1FDFFE045EE584D340F5B4C1 /* char_05_attack.png */,
+				6F0E167C75958B9C01054F15 /* char_05_awakening.png */,
+				4F95FBFD2E1A6732720C33DB /* char_05_base.png */,
+				FE8D4439FBB22DCE8E459149 /* char_05_bond.png */,
+				8EEC218C7D1DA46D5D0C7F6D /* char_05_defeat.png */,
+				637EDFEB4435C2BF76A3456F /* char_05_happy.png */,
+				07A5E1B51BE861CBE36F09D6 /* char_05_idle.png */,
+				7EA47E457387425FED096C21 /* char_05_select.png */,
+				9D00FDB23AB0A3288B4DB733 /* char_05_skill.png */,
+				AA0D197DD777606B5A31997D /* char_05_victory.png */,
+				CB7AFFD975D5EA6104AB0BCE /* char_05_worried.png */,
+				223EBF87291B702BDC6D9C61 /* char_06_attack.png */,
+				9582B668464ED34B32C75C5E /* char_06_awakening.png */,
+				FFE39EAEC061A127FF6E4AB8 /* char_06_base.png */,
+				AF7D33A276E499D1A01550C5 /* char_06_bond.png */,
+				B077941C1EA2BEDA78B94C5A /* char_06_defeat.png */,
+				27EBAB3CDAC48FF19DDA7FE6 /* char_06_happy.png */,
+				3A36D4D3F98E9ACBA7F15049 /* char_06_idle.png */,
+				0A1E63980F15A7EB2F6CA0DE /* char_06_select.png */,
+				0CB9B7575CFB3C27BBC85F6B /* char_06_skill.png */,
+				9239516E69600C20C381D47F /* char_06_victory.png */,
+				CDA5CE666EF261FD89732B82 /* char_06_worried.png */,
+				47A896BBD5DDAF054E410C0B /* char_07_attack.png */,
+				1DD1087D43A41A291B558046 /* char_07_awakening.png */,
+				6184AE012F076587DD3F086C /* char_07_base.png */,
+				24D0661F5DBA78762D6E5E53 /* char_07_bond.png */,
+				1C5363ED5341182879E120EB /* char_07_defeat.png */,
+				D1D651862A6A652C09BA4E1F /* char_07_happy.png */,
+				9089CFA4838415A0730F5A40 /* char_07_idle.png */,
+				3F23C8B717DDD6468B0D7255 /* char_07_select.png */,
+				B910145DD0C0B13F3B9D640A /* char_07_skill.png */,
+				673E060E6D68F7FC365C258B /* char_07_victory.png */,
+				391E23286280CBF88E16B984 /* char_07_worried.png */,
+				C8B78F5D745A5533C8A67AD1 /* char_08_attack.png */,
+				4DA393CB6C6B98873A9547A5 /* char_08_awakening.png */,
+				3536761E04F81F16F5E39CCA /* char_08_base.png */,
+				7B503670E25E19A23DDCC60E /* char_08_bond.png */,
+				358C259386E7315D1A72A5FF /* char_08_defeat.png */,
+				6545D30611ED3BC9F71FA262 /* char_08_happy.png */,
+				A1CFD2797AFE33E1A2ECB5A4 /* char_08_idle.png */,
+				F67FDDCF1E88E6FB73B8D2B9 /* char_08_select.png */,
+				9C1F60467D873F0DE9FA4D55 /* char_08_skill.png */,
+				656F598A1503A6156C675EC4 /* char_08_victory.png */,
+				F8D82C23DD915DED7F2AFAF8 /* char_08_worried.png */,
+				1FC06C5AE4235D88886F21BB /* char_09_attack.png */,
+				5B7B475D95483B365CB6C7CB /* char_09_awakening.png */,
+				0C1C89833EF3A6DC6A9289FA /* char_09_base.png */,
+				CC90C551E110D843CD00F319 /* char_09_bond.png */,
+				3978CE6C69044883D876FC5D /* char_09_defeat.png */,
+				624A1255671EC206F1401F46 /* char_09_happy.png */,
+				C112989B10E609A774DEE622 /* char_09_idle.png */,
+				60090CDD92E0A2C173DAE0AB /* char_09_select.png */,
+				FC59940610D82AF5627585E2 /* char_09_skill.png */,
+				CBC0D672DBEDC33D5E306054 /* char_09_victory.png */,
+				F83AD07644598683A0FF6171 /* char_09_worried.png */,
+				FD9EA73428622236B8B0CB8B /* char_10_attack.png */,
+				1C7068323E5633C7D5A370DA /* char_10_awakening.png */,
+				EE8E31ABE5A3FB5950B2EB2C /* char_10_base.png */,
+				BD3F8762A4231D6261DFDA08 /* char_10_bond.png */,
+				922F9471D1E71957CAB0C67E /* char_10_defeat.png */,
+				F2E2896519E66C9DF54FA19D /* char_10_happy.png */,
+				AECB7C7E0EC8EA319FDCCEBD /* char_10_idle.png */,
+				93DC27AE6B69A7118AA1F1DA /* char_10_select.png */,
+				608508E12363818AE48C8FA3 /* char_10_skill.png */,
+				B51B24132B711447510C2C73 /* char_10_victory.png */,
+				A9B3B7A40611020E00DB1953 /* char_10_worried.png */,
+				2E60C370909F15BDF6D59BB4 /* char_11_attack.png */,
+				AEC8A652A7FD45FE7643F2A3 /* char_11_awakening.png */,
+				66F8B07CEEC4220F301D6F2D /* char_11_base.png */,
+				DEB74638ED3E361CA24650A6 /* char_11_bond.png */,
+				AEF9C8D1D0FB2AD5CA74CA98 /* char_11_defeat.png */,
+				B6CEE1337A7E940010419408 /* char_11_happy.png */,
+				91ED4440C1B15DF8508F76EF /* char_11_idle.png */,
+				06F9809F93214A47AD167186 /* char_11_select.png */,
+				F417C871609D4DDBFBF5DA25 /* char_11_skill.png */,
+				DE388099993E98FF73698AFA /* char_11_victory.png */,
+				6D790880C45D1E49502B5AAD /* char_11_worried.png */,
+				DDDF4BA37D585CB45A4CC794 /* char_12_attack.png */,
+				46CD9BF87FC721451F6B8C1A /* char_12_awakening.png */,
+				323735AAC140D6DBFC5DCBBD /* char_12_base.png */,
+				587B893C5F5048084BDF6406 /* char_12_bond.png */,
+				6C846805EC044922F311F9D6 /* char_12_defeat.png */,
+				1D235BA868BAD985B5391EB0 /* char_12_happy.png */,
+				A6773ECBBC1E1032B283663F /* char_12_idle.png */,
+				79DD7B0A90ED384E2A21F52F /* char_12_select.png */,
+				1D33D321BED38563E190E11C /* char_12_skill.png */,
+				FE4EA35F63A9A3E2D09125AA /* char_12_victory.png */,
+				72281A7EEB947179F3BE4219 /* char_12_worried.png */,
+				D2F20536D80EDB818696ED29 /* char_13_attack.png */,
+				ECB31A66871267ADA9240096 /* char_13_awakening.png */,
+				28A9C1174D0FA9CC5C5729BA /* char_13_base.png */,
+				6CFB585A8C9791E511DC82DB /* char_13_bond.png */,
+				751E088C220BC4748B4C5E05 /* char_13_defeat.png */,
+				6F01962F6B8E6ED717ABCCD4 /* char_13_happy.png */,
+				8EE7DF14E8E1BB3A9D151CB6 /* char_13_idle.png */,
+				7FAA3CD2C91F7BE29D71AC57 /* char_13_select.png */,
+				F28E092E70878E23F05049FD /* char_13_skill.png */,
+				2D60578D89FB3EA7EE5DBCF5 /* char_13_victory.png */,
+				19F048CFF0B275EC49031A10 /* char_13_worried.png */,
+				A406B46CEDFFB0297FE43B02 /* char_14_attack.png */,
+				1B674B37FF8E55E6C8DB7ECF /* char_14_awakening.png */,
+				D3C1747EA0470247F47DFC60 /* char_14_base.png */,
+				3FAE22B644578F3D97148C5B /* char_14_bond.png */,
+				2571DB9359CC1AEFF0767250 /* char_14_defeat.png */,
+				4DB92673459413EE89E62E18 /* char_14_happy.png */,
+				E625DEB39C05D6EFF3C2FD4A /* char_14_idle.png */,
+				C0C43BA7CEF117A0BA2D3423 /* char_14_select.png */,
+				BB7A57D3D266ECA798127C80 /* char_14_skill.png */,
+				F3882658A41CA75CE2B47AD2 /* char_14_victory.png */,
+				88B547EEAF518FC02A90D2D7 /* char_14_worried.png */,
+				1A5CD33B67D7FB3073890571 /* CPU_OPPONENTS.json */,
+				F173B3389D39ABF75397F811 /* CHARACTER_DIALOGUE.json */,
+				98F557886355B20ED8F599A4 /* TACTICAL_DIALOGUE.json */,
+				32740B11F06907F97AC57A57 /* Assets.xcassets */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3CD96018A970D1FCE2132141 /* SenkiGungiApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9D0DD56B4CC61CCB9C63DB8F /* Build configuration list for PBXNativeTarget "SenkiGungiApp" */;
+			buildPhases = (
+				C791B1033BE6E8195565CEA8 /* Sources */,
+				D65E6D238C84F920EE946B2F /* Frameworks */,
+				DACE2E20869D721297EEEFDE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SenkiGungiApp;
+			productName = SenkiGungiApp;
+			productReference = 3A73EBF15621147A0FB80738 /* SenkiGungiApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		70268857AB431C905668CD6A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = EBD4FCACD04C6E76B6B4E5D2 /* Build configuration list for PBXProject "SenkiGungiApp" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C936D9AD99FFE1206B1F7AF6;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CDDEBB799FBEEBA67B1E0487 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3CD96018A970D1FCE2132141 /* SenkiGungiApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DACE2E20869D721297EEEFDE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75C5C5E996A34B6BD47739A5 /* char_01_attack.png in Resources */,
+				2B1D7E7DD13A5AC3482B7824 /* char_01_awakening.png in Resources */,
+				92D49DC9BF33AE0E23ED1E51 /* char_01_base.png in Resources */,
+				7CC46CEC9F914E9A27DCA5E1 /* char_01_bond.png in Resources */,
+				6EA42A86E65A3D4D26A1E53B /* char_01_defeat.png in Resources */,
+				0ED69F5672A2785DB2546097 /* char_01_happy.png in Resources */,
+				AA792C947B4F6F1B3D18F3A1 /* char_01_idle.png in Resources */,
+				E46B8646601CA654F0E1AD1B /* char_01_select.png in Resources */,
+				3AF2AA8F93C18F6E81B877DE /* char_01_skill.png in Resources */,
+				EEEA87266DED715C302006DD /* char_01_victory.png in Resources */,
+				44116822C977C0C98CC17712 /* char_01_worried.png in Resources */,
+				A447BC0A245F9CDD4A15450C /* char_02_attack.png in Resources */,
+				3525456BE2ED0D1D22212D8C /* char_02_awakening.png in Resources */,
+				95721FB9B666B823EF459D92 /* char_02_base.png in Resources */,
+				C733A3C9341A65BDBC7BC082 /* char_02_bond.png in Resources */,
+				07587AE27EE3047A45A3EE83 /* char_02_defeat.png in Resources */,
+				994AD962F3AB1C02083590B9 /* char_02_happy.png in Resources */,
+				1A4ECEE692DE444C17F7D5E3 /* char_02_idle.png in Resources */,
+				94112294E8FD68405EE4957B /* char_02_select.png in Resources */,
+				B6B7F5A232874DC12675C78C /* char_02_skill.png in Resources */,
+				BA8140A0D316A59DEA003462 /* char_02_victory.png in Resources */,
+				535BC2CD471D54D584D70742 /* char_02_worried.png in Resources */,
+				FFA8F97DA1BD8964C70E5F3E /* char_03_attack.png in Resources */,
+				67140CE9AD5EB8E9D5A9E901 /* char_03_awakening.png in Resources */,
+				1E341FE5027FE0208B37EFC3 /* char_03_base.png in Resources */,
+				3CDE8B7F228E91918DB74E8E /* char_03_bond.png in Resources */,
+				2B52675D886D2051238F5211 /* char_03_defeat.png in Resources */,
+				1708BED86D5EFCA6431D9FD6 /* char_03_happy.png in Resources */,
+				F544093758B5EFA194F4EB59 /* char_03_idle.png in Resources */,
+				F77A93CC1373798D097B0316 /* char_03_select.png in Resources */,
+				1BD9ED1E80934033DA8345DE /* char_03_skill.png in Resources */,
+				0C97536BA0267C479CE816CE /* char_03_victory.png in Resources */,
+				E75FDBEB51590480D6B23E76 /* char_03_worried.png in Resources */,
+				7EF0DBA32F86410D83C2881E /* char_04_attack.png in Resources */,
+				2133E400CCF9709438E525EC /* char_04_awakening.png in Resources */,
+				84E7B6CFD8ECA7C95E6439FA /* char_04_base.png in Resources */,
+				00083A6DE32E597135C0BD89 /* char_04_bond.png in Resources */,
+				8F144AD6D90EDF583A1DB2FA /* char_04_defeat.png in Resources */,
+				4792CF63151D5BF3148BD6E2 /* char_04_happy.png in Resources */,
+				B11F343AE7BFD0D949E62EFF /* char_04_idle.png in Resources */,
+				A26D5661DA459B0C0C9C15B6 /* char_04_select.png in Resources */,
+				9517B61EAE3CDD976FF5CD5A /* char_04_skill.png in Resources */,
+				A829DB1E455C580B66318D62 /* char_04_victory.png in Resources */,
+				C1423082853473128AF82954 /* char_04_worried.png in Resources */,
+				0390D018E5ABE0F8284B08E8 /* char_05_attack.png in Resources */,
+				2E4D217016F3B6A11DD614EA /* char_05_awakening.png in Resources */,
+				5495884CDF082C6B496D2929 /* char_05_base.png in Resources */,
+				91790D1106741DFD9EDF6702 /* char_05_bond.png in Resources */,
+				2E30CF190286B65B7EDB2D57 /* char_05_defeat.png in Resources */,
+				750EF4C1D9BDDFC4C07E6E94 /* char_05_happy.png in Resources */,
+				17EAE08B55C460A257EC4B1F /* char_05_idle.png in Resources */,
+				26EDDD930D111C277FB0E30A /* char_05_select.png in Resources */,
+				C34AEAAE94E6648A72D96C8B /* char_05_skill.png in Resources */,
+				4718D8A7E80B6C21DE6B1957 /* char_05_victory.png in Resources */,
+				0E8C33672753B7C3BAF1FF3C /* char_05_worried.png in Resources */,
+				B195AF3959B3818E49210C29 /* char_06_attack.png in Resources */,
+				F58B631F1F08735EC81E744E /* char_06_awakening.png in Resources */,
+				2A95EA7618B5B32B844B462A /* char_06_base.png in Resources */,
+				62E712486986D53C389A031A /* char_06_bond.png in Resources */,
+				C4B5049E398A1866126FDDC2 /* char_06_defeat.png in Resources */,
+				D919C23A9987E69A8DD2B5FC /* char_06_happy.png in Resources */,
+				A2B03ECC6228E3190FABF1C8 /* char_06_idle.png in Resources */,
+				ED1F4A41510AA92154181C35 /* char_06_select.png in Resources */,
+				72060A7812CE7BA7B887CA05 /* char_06_skill.png in Resources */,
+				CB9B3471AAE4B06620C1DDC1 /* char_06_victory.png in Resources */,
+				C3F04FEC23AD3F0438CAC8F2 /* char_06_worried.png in Resources */,
+				EADD746917E731C358B1458B /* char_07_attack.png in Resources */,
+				2A1DA98DE994F775D5A9344D /* char_07_awakening.png in Resources */,
+				4247B58487326EF6625F7FA8 /* char_07_base.png in Resources */,
+				36C1CA461E15D55BC9ED9B29 /* char_07_bond.png in Resources */,
+				008A87C96AA4E8ABE56812F1 /* char_07_defeat.png in Resources */,
+				507D05D051A72FDDD787293E /* char_07_happy.png in Resources */,
+				F86085F66DE525C0B56EB833 /* char_07_idle.png in Resources */,
+				388C75BC292C86E27DFCDF45 /* char_07_select.png in Resources */,
+				A764640C9FF38DCBBD4A6E01 /* char_07_skill.png in Resources */,
+				9A4A1BE7D6080CFAB6885C96 /* char_07_victory.png in Resources */,
+				93450D8D5F22BAA07A6F22C3 /* char_07_worried.png in Resources */,
+				B94160EDBBFC23DC54824CAD /* char_08_attack.png in Resources */,
+				C6D169F9EE3B6E4C5FA1077D /* char_08_awakening.png in Resources */,
+				A2B1D244EFB57683563DB722 /* char_08_base.png in Resources */,
+				FA14B7062D7ECB8C94879462 /* char_08_bond.png in Resources */,
+				4217D6A34429352E849C081A /* char_08_defeat.png in Resources */,
+				BC4605CCF6CEA2CE2D9D7636 /* char_08_happy.png in Resources */,
+				DB29C44AB92490461CC7ABBC /* char_08_idle.png in Resources */,
+				0092FAD6C21A01026DB5BD02 /* char_08_select.png in Resources */,
+				9EDCC996DDD9498A91ABA8FC /* char_08_skill.png in Resources */,
+				4F70DEDDAD741B078C599CF9 /* char_08_victory.png in Resources */,
+				1535E32E4C87628965DF5C8F /* char_08_worried.png in Resources */,
+				B5BA18AAC31D447ADA4028CA /* char_09_attack.png in Resources */,
+				57FCEB1754E7F24029796C96 /* char_09_awakening.png in Resources */,
+				144E0D9BE8A805B73BECE95B /* char_09_base.png in Resources */,
+				13BD212D4E9B94BA0AD85B87 /* char_09_bond.png in Resources */,
+				814BD40B953683295AECFB43 /* char_09_defeat.png in Resources */,
+				A28B7A7B3731E6DDCA21D4DC /* char_09_happy.png in Resources */,
+				86C95E406282F344BDF385D2 /* char_09_idle.png in Resources */,
+				E5FDC143B32CBF1C4D2A2496 /* char_09_select.png in Resources */,
+				DA6445E4030F737FAB42478F /* char_09_skill.png in Resources */,
+				5813BDA2A064DDBB0E06B8B2 /* char_09_victory.png in Resources */,
+				DAA81F16FF15E47CA1C6AA40 /* char_09_worried.png in Resources */,
+				FC414B233CF9942A018B957C /* char_10_attack.png in Resources */,
+				07DFB1F54F7FCE7D0BC1F712 /* char_10_awakening.png in Resources */,
+				9816647B2D735AFA23C14530 /* char_10_base.png in Resources */,
+				7DFE403D550F735CE2F08092 /* char_10_bond.png in Resources */,
+				78B33120AF34E39C8CD57C85 /* char_10_defeat.png in Resources */,
+				5399FC4F5F9CCBC7B2BE034E /* char_10_happy.png in Resources */,
+				81C796E0E9C6F372427C3582 /* char_10_idle.png in Resources */,
+				244235145400E6907E0BD1B0 /* char_10_select.png in Resources */,
+				DCA7ED6392BED17AB18EDC98 /* char_10_skill.png in Resources */,
+				E04E3EA3A35AAA40D6557C2D /* char_10_victory.png in Resources */,
+				1E187ABBF3AA4D98B94BC3CF /* char_10_worried.png in Resources */,
+				73E503F0C2FAB8A5707E2B24 /* char_11_attack.png in Resources */,
+				A04554C5196C8D5542B50DFB /* char_11_awakening.png in Resources */,
+				5B588F07D1E11BDED02B5F40 /* char_11_base.png in Resources */,
+				24F37396F70152C54681DE37 /* char_11_bond.png in Resources */,
+				A609D301B2BD48D6D4A9DC9F /* char_11_defeat.png in Resources */,
+				051D91D571DE9A57958A7FEC /* char_11_happy.png in Resources */,
+				F9C6D01EBAFA21C637205029 /* char_11_idle.png in Resources */,
+				C74DB22AD0A39D82C222816B /* char_11_select.png in Resources */,
+				B8F53CDCD3D7C142899BAFA7 /* char_11_skill.png in Resources */,
+				CA89D9791F9861B05817D21E /* char_11_victory.png in Resources */,
+				FF1EEA35A957744A4B3CB61A /* char_11_worried.png in Resources */,
+				61816B1E6AD345F76B30E67A /* char_12_attack.png in Resources */,
+				57478AC37E992D5513FD9847 /* char_12_awakening.png in Resources */,
+				9828799F38DE6B1B5718642F /* char_12_base.png in Resources */,
+				A93044267F99C35670C86F6A /* char_12_bond.png in Resources */,
+				63FAD746CECA0F6F3C4ED50B /* char_12_defeat.png in Resources */,
+				B5411C9E5C5EF65AEDC9661B /* char_12_happy.png in Resources */,
+				4EA70AFA58DE254ADB93A3B5 /* char_12_idle.png in Resources */,
+				DDEB53696E8ED74E3F741020 /* char_12_select.png in Resources */,
+				83D5131E4C650AECFE648D63 /* char_12_skill.png in Resources */,
+				393354CF3425A8BA00FDC626 /* char_12_victory.png in Resources */,
+				6E9E5943F36344EFC7B3B9DD /* char_12_worried.png in Resources */,
+				8B647338146BEC09FE4FB3B8 /* char_13_attack.png in Resources */,
+				739BB14C4FFA40C6AFBEA731 /* char_13_awakening.png in Resources */,
+				3F398D8F0691753358A4355E /* char_13_base.png in Resources */,
+				ED6C4CB77B9F686B94574BE9 /* char_13_bond.png in Resources */,
+				D9ABA55C53173CC6FD0C9103 /* char_13_defeat.png in Resources */,
+				E856C142DB82AEB1EB03FA87 /* char_13_happy.png in Resources */,
+				583EE05B1088D3396363E0CD /* char_13_idle.png in Resources */,
+				8A21CC2FD66B422DCADEE780 /* char_13_select.png in Resources */,
+				9CE4ADB1DA3EBD0EF8F4C4ED /* char_13_skill.png in Resources */,
+				414B955294EED7510D4283BC /* char_13_victory.png in Resources */,
+				AAA3684423D571F0C2055F83 /* char_13_worried.png in Resources */,
+				CD9A614728C063CE6BE98B42 /* char_14_attack.png in Resources */,
+				6226B69F16D2262A269F7A9C /* char_14_awakening.png in Resources */,
+				473F3277662D1DF68526B027 /* char_14_base.png in Resources */,
+				7532BDE733CB8A5A73CCF9A9 /* char_14_bond.png in Resources */,
+				E43148EC5E619865E8FC988F /* char_14_defeat.png in Resources */,
+				D5AD03F0FD168B784253BC0B /* char_14_happy.png in Resources */,
+				60A8100C2F919CFB0003639C /* char_14_idle.png in Resources */,
+				BDABA3EFD2C6B0558FD7E05D /* char_14_select.png in Resources */,
+				95179B797773DF1CCB9EFA9D /* char_14_skill.png in Resources */,
+				10DB8A89CFC51B95513DA835 /* char_14_victory.png in Resources */,
+				DB50A727D6B0A723771B41EA /* char_14_worried.png in Resources */,
+				553961766CB7FE87635519E3 /* CPU_OPPONENTS.json in Resources */,
+				04E1B48421FD71771431C1A1 /* CHARACTER_DIALOGUE.json in Resources */,
+				02070996A93437DE0AEEA3E7 /* TACTICAL_DIALOGUE.json in Resources */,
+				8E83C856AA2383C5C062B617 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C791B1033BE6E8195565CEA8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2A20C51C7D94DD5118136F1 /* ContentView.swift in Sources */,
+				D14D8C9F3D8144E5124CB791 /* GameViewModel.swift in Sources */,
+				7D4CF3838470F314FB6C476A /* PlaytestExport.swift in Sources */,
+				42224861F9BC0877D89DF4BE /* RuleReferenceView.swift in Sources */,
+				8FB95AD9B2FC5BEB86B7CEB7 /* SenkiGungiApp.swift in Sources */,
+				9CD9D65B3472F3BC5F2CBAAD /* DataLoader.swift in Sources */,
+				DC6F50ABF4147101CBCD07F3 /* MatchFlow.swift in Sources */,
+				EF2F6E32E38F812C666E77EA /* Models.swift in Sources */,
+				CC1675C95813050B28F859FB /* SaveData.swift in Sources */,
+				FAF0265C9085BE260AB107B3 /* ShichijinCPU.swift in Sources */,
+				20742855583DAD9AECDFFEB1 /* ShichijinRules.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		507C6DD4D84B784633D13C02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		635438DB6194EA7977708164 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7392C074129AB972B6CD4DB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JS3245KG7Q;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.takeo.SenkiGungi;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AE3EB324D5D7F59A0E0408F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JS3245KG7Q;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.takeo.SenkiGungi;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9D0DD56B4CC61CCB9C63DB8F /* Build configuration list for PBXNativeTarget "SenkiGungiApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE3EB324D5D7F59A0E0408F4 /* Release */,
+				7392C074129AB972B6CD4DB7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EBD4FCACD04C6E76B6B4E5D2 /* Build configuration list for PBXProject "SenkiGungiApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				635438DB6194EA7977708164 /* Debug */,
+				507C6DD4D84B784633D13C02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 70268857AB431C905668CD6A /* Project object */;
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "matchFormat": "human_vs_single_cpu",
+  "designStatus": "rule_independent_draft",
+  "fairPlay": {
+    "usesOnlyPublicBoardState": true,
+    "readsPlayerInputBeforeCommit": false,
+    "hiddenRngAdvantage": false,
+    "extraMovesOrStats": false,
+    "deterministicWithSeed": true
+  },
+  "weightScale": { "min": 0, "max": 100 },
+  "difficultyProfiles": {
+    "easy": { "depthDelta": -2, "minDepth": 1, "mistakeRateAdd": 0.12, "choiceNoiseAdd": 10, "adaptationMultiplier": 0.5, "unlock": "available_after_first_loss" },
+    "normal": { "depthDelta": 0, "mistakeRateMultiplier": 1.0, "choiceNoiseMultiplier": 1.0, "adaptationMultiplier": 1.0, "unlock": "default" },
+    "hard": { "depthDelta": 1, "mistakeRateMultiplier": 0.5, "choiceNoiseMultiplier": 0.65, "adaptationMultiplier": 1.2, "unlock": "clear_all_opponents" },
+    "master": { "depthDelta": 2, "maxDepth": 8, "mistakeRateMax": 0.01, "choiceNoiseMultiplier": 0.3, "adaptationMultiplier": 1.4, "unlock": "clear_all_opponents_on_hard" }
+  },
+  "opponents": [
+    { "order": 1, "id": "char_04", "cpuId": "cpu_mio", "name": "ミオ", "epithet": "桃刃のミオ", "faction": "red", "archetype": "tutorial_aggressor", "strength": "短い連携と目の前の好手", "weakness": "守り直しと長期戦", "searchDepth": 1, "thinkTimeMs": 250, "mistakeRate": 0.20, "choiceNoise": 18, "adaptation": 10, "openingMemoryPlies": 2, "weights": { "aggression": 72, "defense": 35, "center": 52, "material": 48, "development": 62, "risk": 65 } },
+    { "order": 2, "id": "char_11", "cpuId": "cpu_lili", "name": "リリ", "epithet": "蒼花のリリ", "faction": "blue", "archetype": "flanker", "strength": "左右の揺さぶりと展開", "weakness": "同じ攻めの反復", "searchDepth": 2, "thinkTimeMs": 350, "mistakeRate": 0.17, "choiceNoise": 20, "adaptation": 15, "openingMemoryPlies": 3, "weights": { "aggression": 58, "defense": 42, "center": 35, "material": 45, "development": 78, "risk": 62 } },
+    { "order": 3, "id": "char_02", "cpuId": "cpu_kaen", "name": "カエン", "epithet": "朱槍のカエン", "faction": "red", "archetype": "rush", "strength": "序盤の主導権", "weakness": "後方の薄さ", "searchDepth": 2, "thinkTimeMs": 450, "mistakeRate": 0.15, "choiceNoise": 15, "adaptation": 18, "openingMemoryPlies": 4, "weights": { "aggression": 86, "defense": 28, "center": 60, "material": 38, "development": 82, "risk": 78 } },
+    { "order": 4, "id": "char_10", "cpuId": "cpu_setsuna", "name": "セツナ", "epithet": "白砲のセツナ", "faction": "blue", "archetype": "zoning", "strength": "射線と間合い管理", "weakness": "密着された局面", "searchDepth": 2, "thinkTimeMs": 550, "mistakeRate": 0.13, "choiceNoise": 13, "adaptation": 22, "openingMemoryPlies": 4, "weights": { "aggression": 55, "defense": 60, "center": 68, "material": 58, "development": 52, "risk": 38 } },
+    { "order": 5, "id": "char_07", "cpuId": "cpu_himari", "name": "ヒマリ", "epithet": "金陽のヒマリ", "faction": "red", "archetype": "balanced_connector", "strength": "交換後の形と駒の連携", "weakness": "一点突破への反応", "searchDepth": 3, "thinkTimeMs": 650, "mistakeRate": 0.11, "choiceNoise": 12, "adaptation": 28, "openingMemoryPlies": 5, "weights": { "aggression": 55, "defense": 58, "center": 62, "material": 65, "development": 66, "risk": 42 } },
+    { "order": 6, "id": "char_14", "cpuId": "cpu_suzu", "name": "スズ", "epithet": "夜砲のスズ", "faction": "blue", "archetype": "counter", "strength": "反撃、罠、手待ち", "weakness": "先に動かされる展開", "searchDepth": 3, "thinkTimeMs": 750, "mistakeRate": 0.10, "choiceNoise": 14, "adaptation": 32, "openingMemoryPlies": 5, "weights": { "aggression": 38, "defense": 82, "center": 50, "material": 68, "development": 48, "risk": 32 } },
+    { "order": 7, "id": "char_03", "cpuId": "cpu_tsubaki", "name": "ツバキ", "epithet": "紅華のツバキ", "faction": "red", "archetype": "center_control", "strength": "中央支配と段階的進軍", "weakness": "端からの速攻", "searchDepth": 3, "thinkTimeMs": 850, "mistakeRate": 0.09, "choiceNoise": 10, "adaptation": 35, "openingMemoryPlies": 6, "weights": { "aggression": 62, "defense": 60, "center": 88, "material": 62, "development": 70, "risk": 45 } },
+    { "order": 8, "id": "char_09", "cpuId": "cpu_rei", "name": "レイ", "epithet": "蒼槍のレイ", "faction": "blue", "archetype": "precision_counter", "strength": "受けから攻めへの反転", "weakness": "手数の多い乱戦", "searchDepth": 4, "thinkTimeMs": 950, "mistakeRate": 0.075, "choiceNoise": 9, "adaptation": 40, "openingMemoryPlies": 6, "weights": { "aggression": 58, "defense": 78, "center": 66, "material": 74, "development": 58, "risk": 30 } },
+    { "order": 9, "id": "char_05", "cpuId": "cpu_shion", "name": "シオン", "epithet": "紫炎のシオン", "faction": "red", "archetype": "trickster", "strength": "候補の散らしと奇襲", "weakness": "安全な交換戦", "searchDepth": 4, "thinkTimeMs": 1050, "mistakeRate": 0.07, "choiceNoise": 18, "adaptation": 42, "openingMemoryPlies": 5, "weights": { "aggression": 72, "defense": 45, "center": 48, "material": 40, "development": 68, "risk": 86 } },
+    { "order": 10, "id": "char_12", "cpuId": "cpu_yoi", "name": "ヨイ", "epithet": "紫砲のヨイ", "faction": "blue", "archetype": "adaptive", "strength": "相手の癖への対応", "weakness": "序盤の即断勝負", "searchDepth": 4, "thinkTimeMs": 1150, "mistakeRate": 0.055, "choiceNoise": 8, "adaptation": 68, "openingMemoryPlies": 6, "weights": { "aggression": 56, "defense": 64, "center": 64, "material": 66, "development": 62, "risk": 44 } },
+    { "order": 11, "id": "char_06", "cpuId": "cpu_akane", "name": "アカネ", "epithet": "焔鎧のアカネ", "faction": "red", "archetype": "fortress", "strength": "交換、守備、終盤", "weakness": "展開速度の遅さ", "searchDepth": 5, "thinkTimeMs": 1250, "mistakeRate": 0.045, "choiceNoise": 7, "adaptation": 55, "openingMemoryPlies": 7, "weights": { "aggression": 42, "defense": 90, "center": 60, "material": 88, "development": 46, "risk": 20 } },
+    { "order": 12, "id": "char_13", "cpuId": "cpu_hakua", "name": "ハクア", "epithet": "雪砲のハクア", "faction": "blue", "archetype": "long_plan", "strength": "遠距離圧力と終盤設計", "weakness": "序盤の複雑な奇襲", "searchDepth": 5, "thinkTimeMs": 1400, "mistakeRate": 0.035, "choiceNoise": 6, "adaptation": 60, "openingMemoryPlies": 8, "weights": { "aggression": 58, "defense": 76, "center": 72, "material": 82, "development": 62, "risk": 26 } },
+    { "order": 13, "id": "char_01", "cpuId": "cpu_guren", "name": "グレン", "epithet": "紅蓮女帝", "faction": "red", "archetype": "commander", "strength": "勝負所の集中攻撃と攻守転換", "weakness": "低リスクの手待ち", "searchDepth": 6, "thinkTimeMs": 1600, "mistakeRate": 0.02, "choiceNoise": 5, "adaptation": 72, "openingMemoryPlies": 9, "weights": { "aggression": 82, "defense": 76, "center": 80, "material": 78, "development": 78, "risk": 58 } },
+    { "order": 14, "id": "char_08", "cpuId": "cpu_sogetsu", "name": "ソウゲツ", "epithet": "蒼月女帝", "faction": "blue", "archetype": "final_all_rounder", "strength": "形勢判断、終盤、適応", "weakness": "固定弱点なし。高リスク局面への誘導", "searchDepth": 6, "thinkTimeMs": 1800, "mistakeRate": 0.012, "choiceNoise": 4, "adaptation": 82, "openingMemoryPlies": 10, "weights": { "aggression": 76, "defense": 84, "center": 86, "material": 86, "development": 82, "risk": 46 } }
+  ],
+  "assistance": {
+    "afterLosses": [
+      { "count": 2, "offer": "show_one_turning_point_hint" },
+      { "count": 3, "offer": "suggest_easy_mode_without_auto_change" }
+    ],
+    "storyProgressAllowedOnAllDifficulties": true,
+    "recordSelectedDifficulty": true
+  },
+  "unresolved": [
+    "board_size_and_piece_rules",
+    "promotion_capture_and_deployment_rules",
+    "first_player_balance",
+    "official_character_names_and_dialogue",
+    "mapping_generic_weights_to_final_rule_features"
+  ]
+}

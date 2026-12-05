@@ -1,0 +1,240 @@
+import SwiftUI
+
+struct ContentView: View {
+    @StateObject private var game = GameViewModel()
+    @State private var showingRules = false
+    private let red = Color(red: 0.55, green: 0.08, blue: 0.12)
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [.black, Color(red: 0.08, green: 0.08, blue: 0.14)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            switch game.screen {
+            case .title: title
+            case .select: characterSelect
+            case .setup: setup
+            case .match: match
+            case .result: result
+            case .playtest: playtest
+            }
+        }.preferredColorScheme(.dark)
+    }
+    private var title: some View {
+        ScrollView { VStack(spacing: 20) {
+            Image("char_01_base")
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 280)
+                .accessibilityHidden(true)
+            Text("戦姫軍儀")
+                .font(.system(size: 44, weight: .black, design: .serif))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                .accessibilityAddTraits(.isHeader)
+            Text("紅と蒼、七陣を制す者は誰か")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button("対局を始める") { game.begin() }.buttonStyle(GoldButton())
+            Button("プレイテスト記録") { game.showPlaytest() }.foregroundStyle(.secondary)
+            Button("遊び方・ルール") { showingRules = true }.foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal)
+        .padding(.vertical, 24)
+        }.sheet(isPresented: $showingRules) { RuleReferenceView() }
+    }
+    private var characterSelect: some View {
+        NavigationStack {
+            ScrollView { LazyVGrid(columns: [.init(.flexible()), .init(.flexible())], spacing: 14) {
+                ForEach(game.opponents, id: \.id) { cpu in
+                    Button { game.choose(cpu) } label: {
+                        VStack(spacing: 4) {
+                            Image("\(cpu.id)_base").resizable().scaledToFit().frame(height: 180).accessibilityHidden(true)
+                            Text(cpu.name).font(.headline); Text(cpu.epithet).font(.caption).foregroundStyle(.secondary)
+                            Text(game.styleName(cpu)).font(.caption2.bold()).padding(.horizontal, 8).padding(.vertical, 3).background(Color.yellow.opacity(0.18), in: Capsule())
+                        }.frame(maxWidth: .infinity).padding(8).background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
+                    }.buttonStyle(.plain)
+                }
+            }.padding() }.navigationTitle("対戦相手")
+        }
+    }
+    private var setup: some View {
+        ScrollView { VStack(spacing: 18) {
+            if let cpu = game.selectedOpponent {
+                Image("\(cpu.id)_select").resizable().scaledToFit().frame(maxHeight: 310).accessibilityHidden(true)
+                Text(cpu.name).font(.largeTitle.bold()); Text(cpu.epithet).foregroundStyle(.secondary)
+                Text(game.styleName(cpu)).font(.headline).foregroundStyle(.yellow)
+                if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue) }
+                VStack(alignment: .leading, spacing: 5) {
+                    Label(cpu.strength, systemImage: "bolt.fill").foregroundStyle(.green)
+                    Label(cpu.weakness, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }.font(.caption).frame(maxWidth: .infinity, alignment: .leading)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                Text("ルール段階").font(.caption).foregroundStyle(.secondary)
+                HStack(spacing: 6) {
+                    ForEach(RuleTier.allCases, id: \.self) { candidate in
+                        Button {
+                            if game.isUnlocked(candidate) { game.tier = candidate }
+                        } label: {
+                            VStack(spacing: 3) {
+                                Image(systemName: game.isUnlocked(candidate) ? "seal.fill" : "lock.fill")
+                                Text(game.tierName(candidate)).font(.caption.bold())
+                            }.frame(maxWidth: .infinity).padding(.vertical, 8)
+                                .background(game.tier == candidate ? Color.yellow.opacity(0.28) : Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                        }.buttonStyle(.plain).opacity(game.isUnlocked(candidate) ? 1 : 0.42)
+                            .disabled(!game.isUnlocked(candidate))
+                            .accessibilityLabel("\(game.tierName(candidate))ルール\(game.isUnlocked(candidate) ? "" : "、未解放")")
+                    }
+                }
+                Text(game.tier == .intro ? "5×5で移動と捕獲を覚える" : game.tier == .basic ? "7×7で弓と槍を使う" : game.tier == .advanced ? "斥候と昇格が加わる" : "全ルール・正式対局")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Picker("難易度", selection: $game.difficulty) { ForEach(Difficulty.allCases, id: \.self) { Text(game.difficultyName($0)).tag($0) } }.pickerStyle(.segmented)
+            Button("この条件で対局") { game.start() }.buttonStyle(GoldButton())
+            Button("相手を選び直す") { game.backToSelect() }.foregroundStyle(.secondary)
+        }.padding() }
+    }
+    private var match: some View {
+        VStack(spacing: 8) {
+            HStack {
+                VStack(alignment: .leading) { Text(game.selectedOpponent?.name ?? "CPU").font(.headline); Text(game.cpuThinking ? "思考中…" : "蒼軍").font(.caption) }
+                Spacer()
+                Image("\(game.selectedOpponent?.id ?? "char_08")_\(game.currentScene.rawValue)").resizable().scaledToFit().frame(height: 100).accessibilityHidden(true)
+            }.padding(.horizontal)
+            if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue).padding(.horizontal) }
+            if let state = game.state { BoardView(state: state, selected: game.selectedSquare, legalTargets: game.legalTargets(), tap: game.tap) }
+            Text(game.state?.sideToMove == .red ? "あなたの手番" : "CPUの手番").font(.headline).accessibilityAddTraits(.updatesFrequently)
+            HStack {
+                Text(game.tier.rawValue.uppercased())
+                Spacer()
+                Text("\(game.state?.plyCount ?? 0)手").foregroundStyle(.secondary)
+                Button("投了") { game.resign() }.foregroundStyle(.red)
+            }.padding(.horizontal)
+        }
+    }
+    private var result: some View {
+        ScrollView { VStack(spacing: 20) {
+            if let cpu = game.selectedOpponent { Image("\(cpu.id)_\(game.currentScene.rawValue)").resizable().scaledToFit().frame(maxHeight: 380).accessibilityHidden(true) }
+            Text(game.resultText).font(.system(size: 48, weight: .black, design: .serif)).accessibilityAddTraits([.isHeader, .updatesFrequently])
+            if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue) }
+            if let unlocked = game.newlyUnlockedTier {
+                Text("新しいルール「\(game.tierName(unlocked))」を解放")
+                    .font(.headline).foregroundStyle(.yellow).multilineTextAlignment(.center)
+            }
+            Button("再戦") { game.rematch() }.buttonStyle(GoldButton())
+            Button("対戦相手を選ぶ") { game.backToSelect() }
+        }.padding() }
+    }
+
+    private var playtest: some View {
+        NavigationStack {
+            List {
+                Section("集計") {
+                    ForEach(RuleTier.allCases, id: \.self) { tier in
+                        ForEach(Difficulty.allCases, id: \.self) { difficulty in
+                            let records = game.records(tier: tier, difficulty: difficulty)
+                            if !records.isEmpty {
+                                let wins = records.filter { $0.result == "勝利" }.count
+                                let averagePly = records.map(\.plyCount).reduce(0, +) / records.count
+                                HStack {
+                                    VStack(alignment: .leading) {
+                                        Text("\(game.tierName(tier)) / \(game.difficultyName(difficulty))")
+                                        Text("\(records.count)局・勝率 \(wins * 100 / records.count)%")
+                                            .font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Text("平均 \(averagePly)手").font(.caption)
+                                }
+                            }
+                        }
+                    }
+                    if game.playtestRecords.isEmpty { Text("対局すると結果が自動で記録されるよ").foregroundStyle(.secondary) }
+                }
+                Section("最近の対局") {
+                    ForEach(game.playtestRecords.prefix(30)) { record in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text("\(record.opponentName)　\(record.result)")
+                                Text("\(game.tierName(record.tier)) / \(game.difficultyName(record.difficulty))")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text("\(record.plyCount)手\n\(record.durationSeconds)秒")
+                                .font(.caption).multilineTextAlignment(.trailing)
+                        }
+                    }
+                }
+                if !game.playtestRecords.isEmpty {
+                    Section("書き出し") {
+                        ShareLink(
+                            item: PlaytestExport.csvFile(from: game.playtestRecords),
+                            preview: SharePreview("戦姫軍儀プレイテスト.csv")
+                        ) {
+                            Label("CSVファイルを共有", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                }
+            }
+            .navigationTitle("プレイテスト")
+            .toolbar { ToolbarItem(placement: .topBarLeading) { Button("戻る") { game.backToTitle() } } }
+        }
+    }
+}
+
+private struct BoardView: View {
+    let state: ShichijinState; let selected: Square?; let legalTargets: Set<Square>; let tap: (Square) -> Void
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) { VStack(spacing: 1) { ForEach((1...state.boardSize).reversed(), id: \.self) { rank in
+            HStack(spacing: 1) { ForEach(1...state.boardSize, id: \.self) { file in
+                let square = Square(file: file, rank: rank); let piece = state.piece(at: square)
+                Button { tap(square) } label: {
+                    ZStack { Rectangle().fill(selected == square ? Color.yellow.opacity(0.5) : ((file + rank).isMultiple(of: 2) ? Color(red:0.34,green:0.22,blue:0.12) : Color(red:0.55,green:0.39,blue:0.22)))
+                        if let piece { Text(piece.kind.rawValue).font(.title2.bold()).foregroundStyle(piece.side == .red ? Color.white : Color.cyan).padding(6).background(piece.side == .red ? Color.red.opacity(0.75) : Color.blue.opacity(0.75), in: Circle()) }
+                        if legalTargets.contains(square) {
+                            Image(systemName: piece == nil ? "circle.fill" : "scope")
+                                .font(piece == nil ? .caption : .title2.bold())
+                                .foregroundStyle(.yellow)
+                        }
+                    }
+                }.buttonStyle(.plain).aspectRatio(1, contentMode: .fit)
+                    .accessibilityLabel(cellLabel(square: square, piece: piece))
+                    .accessibilityValue(selected == square ? "選択中" : legalTargets.contains(square) && piece != nil ? "捕獲可能" : legalTargets.contains(square) ? "移動可能" : "")
+                    .accessibilityHint(piece?.side == .red ? "ダブルタップして駒を選択" : legalTargets.contains(square) ? "ダブルタップしてここへ移動" : "")
+                    .accessibilityAddTraits(selected == square ? .isSelected : [])
+            }}
+        }}.frame(width: CGFloat(state.boardSize * 45 + 12)).padding(6).background(Color.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 10)).padding(.horizontal, 8) }
+    }
+
+    private func cellLabel(square: Square, piece: ShichijinPiece?) -> String {
+        guard let piece else { return "\(square.notation)、空きマス" }
+        let army = piece.side == .red ? "紅軍" : "蒼軍"
+        let name: String
+        switch piece.kind {
+        case .sovereign: name = "王"
+        case .general: name = "将"
+        case .lancer: name = "槍"
+        case .archer: name = "弓"
+        case .scout: name = "斥候"
+        case .vanguard: name = "先鋒"
+        }
+        return "\(square.notation)、\(army)の\(name)"
+    }
+}
+
+private struct GoldButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { configuration.label.font(.headline).frame(maxWidth: .infinity).padding().background(Color(red:0.78,green:0.58,blue:0.18).opacity(configuration.isPressed ? 0.65 : 1), in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.black) }
+}
+
+private struct DialogueBubble: View {
+    let text: String
+    var body: some View {
+        Text(text)
+            .font(.subheadline)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+            .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.15)))
+    }
+}
