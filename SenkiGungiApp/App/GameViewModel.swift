@@ -25,7 +25,9 @@ final class GameViewModel: ObservableObject {
     @Published var resultText = ""
     @Published var cpuThinking = false
     @Published var unlockedTierIndex: Int = UserDefaults.standard.integer(forKey: "unlockedRuleTier")
+    @Published var unlockedOpponentCount: Int = max(1, UserDefaults.standard.integer(forKey: "unlockedOpponentCount"))
     @Published var newlyUnlockedTier: RuleTier?
+    @Published var newlyUnlockedOpponent: Opponent?
     @Published var playtestRecords: [PlaytestRecord] = []
     @Published var currentDialogue = ""
     @Published var currentScene: SceneKey = .idle
@@ -33,6 +35,7 @@ final class GameViewModel: ObservableObject {
     private var tacticalDialogueByID: [String: TacticalCharacterDialogue] = [:]
     private let engine = ShichijinRulesEngine()
     private let playtestKey = "senkiGungiPlaytestRecordsV1"
+    private let unlockedOpponentKey = "unlockedOpponentCount"
     private var matchStartedAt: Date?
     private var didRecordCurrentMatch = false
 
@@ -43,6 +46,7 @@ final class GameViewModel: ObservableObject {
               let data = try? Data(contentsOf: url),
               let catalog = try? JSONDecoder().decode(OpponentCatalog.self, from: data) else { return }
         opponents = catalog.opponents.sorted { $0.order < $1.order }
+        unlockedOpponentCount = min(max(1, unlockedOpponentCount), opponents.count)
     }
 
     func loadDialogue() {
@@ -63,6 +67,7 @@ final class GameViewModel: ObservableObject {
     func showPlaytest() { screen = .playtest }
     func backToTitle() { screen = .title }
     func choose(_ opponent: Opponent) {
+        guard visibleOpponents.contains(where: { $0.id == opponent.id }) else { return }
         selectedOpponent = opponent
         currentScene = .select
         currentDialogue = line(for: opponent, category: .select, salt: 0)
@@ -71,7 +76,7 @@ final class GameViewModel: ObservableObject {
     func start(isRematch: Bool = false) {
         guard tierIndex(tier) <= unlockedTierIndex else { return }
         state = try? engine.initialPosition(seed: UInt64.random(in: 1...UInt64.max), ruleTier: tier)
-        selectedSquare = nil; resultText = ""; newlyUnlockedTier = nil
+        selectedSquare = nil; resultText = ""; newlyUnlockedTier = nil; newlyUnlockedOpponent = nil
         currentScene = isRematch ? .bond : .idle
         if let opponent = selectedOpponent {
             currentDialogue = line(for: opponent, category: isRematch ? .rematch : .encounter, salt: 0)
@@ -123,6 +128,9 @@ final class GameViewModel: ObservableObject {
             UserDefaults.standard.set(unlockedTierIndex, forKey: "unlockedRuleTier")
             newlyUnlockedTier = RuleTier.allCases[unlockedTierIndex]
         }
+        if result == .playerWin, let opponent = selectedOpponent {
+            unlockNextOpponentIfNeeded(after: opponent)
+        }
         recordPlaytest(result: resultText)
         AccessibilityNotification.Announcement(resultText).post()
         screen = .result
@@ -139,6 +147,7 @@ final class GameViewModel: ObservableObject {
     func rematch() { start(isRematch: true) }
     func backToSelect() { screen = .select; state = nil }
     func isUnlocked(_ candidate: RuleTier) -> Bool { tierIndex(candidate) <= unlockedTierIndex }
+    var visibleOpponents: [Opponent] { Array(opponents.prefix(unlockedOpponentCount)) }
     func legalTargets() -> Set<Square> {
         guard let state, let selectedSquare else { return [] }
         return Set(engine.legalMoves(in: state).filter { $0.from == selectedSquare }.map(\.to))
@@ -172,6 +181,15 @@ final class GameViewModel: ObservableObject {
         }
     }
     private func tierIndex(_ candidate: RuleTier) -> Int { RuleTier.allCases.firstIndex(of: candidate) ?? 0 }
+
+    private func unlockNextOpponentIfNeeded(after defeated: Opponent) {
+        guard unlockedOpponentCount < opponents.count,
+              let defeatedIndex = opponents.firstIndex(where: { $0.id == defeated.id }),
+              defeatedIndex == unlockedOpponentCount - 1 else { return }
+        unlockedOpponentCount += 1
+        UserDefaults.standard.set(unlockedOpponentCount, forKey: unlockedOpponentKey)
+        newlyUnlockedOpponent = opponents[unlockedOpponentCount - 1]
+    }
 
     private func recordPlaytest(result: String) {
         guard !didRecordCurrentMatch, let state, let opponent = selectedOpponent else { return }

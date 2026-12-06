@@ -45,7 +45,7 @@ struct ContentView: View {
     private var characterSelect: some View {
         NavigationStack {
             ScrollView { LazyVGrid(columns: [.init(.flexible()), .init(.flexible())], spacing: 14) {
-                ForEach(game.opponents, id: \.id) { cpu in
+                ForEach(game.visibleOpponents, id: \.id) { cpu in
                     Button { game.choose(cpu) } label: {
                         VStack(spacing: 4) {
                             Image("\(cpu.id)_base").resizable().scaledToFit().frame(height: 180).accessibilityHidden(true)
@@ -119,6 +119,10 @@ struct ContentView: View {
             if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue) }
             if let unlocked = game.newlyUnlockedTier {
                 Text("新しいルール「\(game.tierName(unlocked))」を解放")
+                    .font(.headline).foregroundStyle(.yellow).multilineTextAlignment(.center)
+            }
+            if let unlocked = game.newlyUnlockedOpponent {
+                Text("新しい対戦相手「\(unlocked.name)」を解放")
                     .font(.headline).foregroundStyle(.yellow).multilineTextAlignment(.center)
             }
             Button("再戦") { game.rematch() }.buttonStyle(GoldButton())
