@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @StateObject private var game = GameViewModel()
@@ -19,7 +20,7 @@ struct ContentView: View {
     }
     private var title: some View {
         ScrollView { VStack(spacing: 20) {
-            Image("char_01_base")
+            characterImage(named: "char_01_base")
                 .resizable()
                 .scaledToFit()
                 .frame(maxHeight: 280)
@@ -50,12 +51,17 @@ struct ContentView: View {
                     Button { game.choose(cpu) } label: {
                         VStack(spacing: 4) {
                             if unlocked {
-                                Image("\(cpu.id)_base").resizable().scaledToFit().frame(height: 180).accessibilityHidden(true)
+                                characterImage(named: "\(cpu.id)_base").resizable().scaledToFit().frame(height: 180).accessibilityHidden(true)
+                                if cpu.order == 1 {
+                                    Text("最初の対戦相手")
+                                        .font(.caption2.bold())
+                                        .foregroundStyle(.yellow)
+                                }
                                 Text(cpu.name).font(.headline)
                                 Text(cpu.epithet).font(.caption).foregroundStyle(.secondary)
                                 Text(game.styleName(cpu)).font(.caption2.bold()).padding(.horizontal, 8).padding(.vertical, 3).background(Color.yellow.opacity(0.18), in: Capsule())
                             } else {
-                                Image("\(cpu.id)_base").renderingMode(.template).resizable().scaledToFit().frame(height: 180).foregroundStyle(Color.gray.opacity(0.55)).accessibilityHidden(true)
+                                characterImage(named: "\(cpu.id)_base").renderingMode(.template).resizable().scaledToFit().frame(height: 180).foregroundStyle(Color.gray.opacity(0.55)).accessibilityHidden(true)
                                 Image(systemName: "lock.fill").foregroundStyle(.secondary)
                                 Text("未解放").font(.caption.bold()).foregroundStyle(.secondary)
                             }
@@ -69,7 +75,7 @@ struct ContentView: View {
     private var setup: some View {
         ScrollView { VStack(spacing: 18) {
             if let cpu = game.selectedOpponent {
-                Image("\(cpu.id)_select").resizable().scaledToFit().frame(maxHeight: 310).accessibilityHidden(true)
+                characterImage(named: "\(cpu.id)_select").resizable().scaledToFit().frame(maxHeight: 310).accessibilityHidden(true)
                 Text(cpu.name).font(.largeTitle.bold()); Text(cpu.epithet).foregroundStyle(.secondary)
                 Text(game.styleName(cpu)).font(.headline).foregroundStyle(.yellow)
                 if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue) }
@@ -108,7 +114,7 @@ struct ContentView: View {
             HStack {
                 VStack(alignment: .leading) { Text(game.selectedOpponent?.name ?? "CPU").font(.headline); Text(game.cpuThinking ? "思考中…" : "蒼軍").font(.caption) }
                 Spacer()
-                Image("\(game.selectedOpponent?.id ?? "char_08")_\(game.currentScene.rawValue)").resizable().scaledToFit().frame(height: 100).accessibilityHidden(true)
+                characterImage(named: "\(game.selectedOpponent?.id ?? "char_08")_\(game.currentScene.rawValue)").resizable().scaledToFit().frame(height: 100).accessibilityHidden(true)
             }.padding(.horizontal)
             if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue).padding(.horizontal) }
             if let state = game.state { BoardView(state: state, selected: game.selectedSquare, legalTargets: game.legalTargets(), tap: game.tap) }
@@ -123,7 +129,7 @@ struct ContentView: View {
     }
     private var result: some View {
         ScrollView { VStack(spacing: 20) {
-            if let cpu = game.selectedOpponent { Image("\(cpu.id)_\(game.currentScene.rawValue)").resizable().scaledToFit().frame(maxHeight: 380).accessibilityHidden(true) }
+            if let cpu = game.selectedOpponent { characterImage(named: "\(cpu.id)_\(game.currentScene.rawValue)").resizable().scaledToFit().frame(maxHeight: 380).accessibilityHidden(true) }
             Text(game.resultText).font(.system(size: 48, weight: .black, design: .serif)).accessibilityAddTraits([.isHeader, .updatesFrequently])
             if !game.currentDialogue.isEmpty { DialogueBubble(text: game.currentDialogue) }
             if let unlocked = game.newlyUnlockedTier {
@@ -191,6 +197,14 @@ struct ContentView: View {
             .navigationTitle("プレイテスト")
             .toolbar { ToolbarItem(placement: .topBarLeading) { Button("戻る") { game.backToTitle() } } }
         }
+    }
+
+    private func characterImage(named name: String) -> Image {
+        if let url = Bundle.main.url(forResource: name, withExtension: "png"),
+           let image = UIImage(contentsOfFile: url.path) {
+            return Image(uiImage: image)
+        }
+        return Image(systemName: "person.crop.rectangle")
     }
 }
 
