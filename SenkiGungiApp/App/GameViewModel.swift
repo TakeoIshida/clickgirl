@@ -67,7 +67,7 @@ final class GameViewModel: ObservableObject {
     func showPlaytest() { screen = .playtest }
     func backToTitle() { screen = .title }
     func choose(_ opponent: Opponent) {
-        guard visibleOpponents.contains(where: { $0.id == opponent.id }) else { return }
+        guard isOpponentUnlocked(opponent) else { return }
         selectedOpponent = opponent
         currentScene = .select
         currentDialogue = line(for: opponent, category: .select, salt: 0)
@@ -147,7 +147,10 @@ final class GameViewModel: ObservableObject {
     func rematch() { start(isRematch: true) }
     func backToSelect() { screen = .select; state = nil }
     func isUnlocked(_ candidate: RuleTier) -> Bool { tierIndex(candidate) <= unlockedTierIndex }
-    var visibleOpponents: [Opponent] { Array(opponents.prefix(unlockedOpponentCount)) }
+    func isOpponentUnlocked(_ opponent: Opponent) -> Bool {
+        guard let index = opponents.firstIndex(where: { $0.id == opponent.id }) else { return false }
+        return index < unlockedOpponentCount
+    }
     func legalTargets() -> Set<Square> {
         guard let state, let selectedSquare else { return [] }
         return Set(engine.legalMoves(in: state).filter { $0.from == selectedSquare }.map(\.to))

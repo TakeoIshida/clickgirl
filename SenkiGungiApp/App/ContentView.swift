@@ -45,14 +45,23 @@ struct ContentView: View {
     private var characterSelect: some View {
         NavigationStack {
             ScrollView { LazyVGrid(columns: [.init(.flexible()), .init(.flexible())], spacing: 14) {
-                ForEach(game.visibleOpponents, id: \.id) { cpu in
+                ForEach(game.opponents, id: \.id) { cpu in
+                    let unlocked = game.isOpponentUnlocked(cpu)
                     Button { game.choose(cpu) } label: {
                         VStack(spacing: 4) {
-                            Image("\(cpu.id)_base").resizable().scaledToFit().frame(height: 180).accessibilityHidden(true)
-                            Text(cpu.name).font(.headline); Text(cpu.epithet).font(.caption).foregroundStyle(.secondary)
-                            Text(game.styleName(cpu)).font(.caption2.bold()).padding(.horizontal, 8).padding(.vertical, 3).background(Color.yellow.opacity(0.18), in: Capsule())
+                            if unlocked {
+                                Image("\(cpu.id)_base").resizable().scaledToFit().frame(height: 180).accessibilityHidden(true)
+                                Text(cpu.name).font(.headline)
+                                Text(cpu.epithet).font(.caption).foregroundStyle(.secondary)
+                                Text(game.styleName(cpu)).font(.caption2.bold()).padding(.horizontal, 8).padding(.vertical, 3).background(Color.yellow.opacity(0.18), in: Capsule())
+                            } else {
+                                Image("\(cpu.id)_base").renderingMode(.template).resizable().scaledToFit().frame(height: 180).foregroundStyle(Color.gray.opacity(0.55)).accessibilityHidden(true)
+                                Image(systemName: "lock.fill").foregroundStyle(.secondary)
+                                Text("未解放").font(.caption.bold()).foregroundStyle(.secondary)
+                            }
                         }.frame(maxWidth: .infinity).padding(8).background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).disabled(!unlocked)
+                        .accessibilityLabel(unlocked ? "対戦相手、\(cpu.name)" : "未解放の対戦相手")
                 }
             }.padding() }.navigationTitle("対戦相手")
         }
