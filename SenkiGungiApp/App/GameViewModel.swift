@@ -3,7 +3,7 @@ import SwiftUI
 
 @MainActor
 final class GameViewModel: ObservableObject {
-    enum Screen { case title, select, setup, match, result, playtest }
+    enum Screen { case title, tutorial, select, setup, match, result, playtest }
     struct PlaytestRecord: Codable, Identifiable {
         let id: UUID
         let playedAt: Date
@@ -31,11 +31,17 @@ final class GameViewModel: ObservableObject {
     @Published var playtestRecords: [PlaytestRecord] = []
     @Published var currentDialogue = ""
     @Published var currentScene: SceneKey = .idle
+    @Published var tutorialStep: Int = UserDefaults.standard.integer(forKey: "firstPlayTutorialStep")
+    @Published var tutorialMessage = "紅軍の駒を選んでね"
+    @Published var tutorialCPUThinking = false
+    @Published var hasCompletedFirstPlayTutorial = UserDefaults.standard.bool(forKey: "hasCompletedFirstPlayTutorialV1")
     private var dialogueByID: [String: CharacterDialogue] = [:]
     private var tacticalDialogueByID: [String: TacticalCharacterDialogue] = [:]
     private let engine = ShichijinRulesEngine()
     private let playtestKey = "senkiGungiPlaytestRecordsV1"
     private let unlockedOpponentKey = "unlockedOpponentCount"
+    private let tutorialCompletedKey = "hasCompletedFirstPlayTutorialV1"
+    private let tutorialStepKey = "firstPlayTutorialStep"
     private var matchStartedAt: Date?
     private var didRecordCurrentMatch = false
 
@@ -63,7 +69,85 @@ final class GameViewModel: ObservableObject {
         tacticalDialogueByID = Dictionary(uniqueKeysWithValues: catalog.characters.map { ($0.id, $0) })
     }
 
-    func begin() { screen = .select }
+    func begin() {
+        if hasCompletedFirstPlayTutorial {
+            screen = .select
+        } else {
+            startFirstPlayTutorial()
+        }
+    }
+
+    func startFirstPlayTutorial() {
+        guard let mio = opponents.first(where: { $0.order == 1 }) else { return }
+        selectedOpponent = mio
+        tier = .intro
+        difficulty = .easy
+        tutorialStep = min(max(tutorialStep, 0), 4)
+        tutorialMessage = tutorialStep == 3 ? "紅軍の駒を選んでね" : ""
+        if tutorialStep >= 3 {
+            state = try? engine.initialPosition(seed: 1, ruleTier: .intro)
+        }
+        selectedSquare = nil
+        screen = .tutorial
+    }
+
+    func advanceTutorial() {
+        guard tutorialStep < 3 else { return }
+        tutorialStep += 1
+        UserDefaults.standard.set(tutorialStep, forKey: tutorialStepKey)
+        if tutorialStep == 3 {
+            state = try? engine.initialPosition(seed: 1, ruleTier: .intro)
+            selectedSquare = nil
+            tutorialMessage = "紅軍の駒を選んでね"
+        }
+    }
+
+    func tapTutorial(_ square: Square) {
+        guard tutorialStep == 3, !tutorialCPUThinking, var position = state, position.sideToMove == .red else { return }
+        if let from = selectedSquare {
+            if let move = engine.legalMoves(in: position).first(where: { $0.from == from && $0.to == square }),
+               let next = try? engine.applying(move, to: position) {
+                position = next
+                state = position
+                selectedSquare = nil
+                tutorialMessage = "いい手だよ。次はミオの番"
+                tutorialCPUThinking = true
+                Task {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    if var replyPosition = state,
+                       let reply = engine.legalMoves(in: replyPosition).first,
+                       let replied = try? engine.applying(reply, to: replyPosition) {
+                        replyPosition = replied
+                        state = replyPosition
+                    }
+                    tutorialCPUThinking = false
+                    tutorialStep = 4
+                    tutorialMessage = "一手ずつ交互に動かす流れを覚えたよ"
+                    UserDefaults.standard.set(tutorialStep, forKey: tutorialStepKey)
+                    AccessibilityNotification.Announcement("操作練習完了").post()
+                }
+            } else {
+                selectedSquare = position.piece(at: square)?.side == .red ? square : nil
+                tutorialMessage = selectedSquare == nil ? "紅軍の駒を選んでね" : "黄色く示されたマスへ動かしてね"
+            }
+        } else if position.piece(at: square)?.side == .red {
+            selectedSquare = square
+            tutorialMessage = "黄色く示されたマスへ動かしてね"
+        } else {
+            tutorialMessage = "まず紅軍の駒を選んでね"
+        }
+    }
+
+    func completeFirstPlayTutorial() {
+        guard tutorialStep == 4 else { return }
+        hasCompletedFirstPlayTutorial = true
+        UserDefaults.standard.set(true, forKey: tutorialCompletedKey)
+        UserDefaults.standard.removeObject(forKey: tutorialStepKey)
+        tutorialStep = 0
+        state = nil
+        selectedSquare = nil
+        screen = .select
+    }
     func showPlaytest() { screen = .playtest }
     func backToTitle() { screen = .title }
     func choose(_ opponent: Opponent) {

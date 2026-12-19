@@ -10,6 +10,7 @@ struct ContentView: View {
             LinearGradient(colors: [.black, Color(red: 0.08, green: 0.08, blue: 0.14)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             switch game.screen {
             case .title: title
+            case .tutorial: firstPlayTutorial
             case .select: characterSelect
             case .setup: setup
             case .match: match
@@ -34,7 +35,7 @@ struct ContentView: View {
             Text("紅と蒼、七陣を制す者は誰か")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-            Button("対局を始める") { game.begin() }.buttonStyle(GoldButton())
+            Button(game.hasCompletedFirstPlayTutorial ? "対局を始める" : "初回チュートリアルを始める") { game.begin() }.buttonStyle(GoldButton())
             Button("プレイテスト記録") { game.showPlaytest() }.foregroundStyle(.secondary)
             Button("遊び方・ルール") { showingRules = true }.foregroundStyle(.secondary)
         }
@@ -42,6 +43,81 @@ struct ContentView: View {
         .padding(.horizontal)
         .padding(.vertical, 24)
         }.sheet(isPresented: $showingRules) { RuleReferenceView() }
+    }
+
+    private var firstPlayTutorial: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                HStack {
+                    Text("初回チュートリアル")
+                        .font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    Text("\(min(game.tutorialStep + 1, 5)) / 5")
+                        .font(.caption.bold())
+                        .foregroundStyle(.secondary)
+                }
+
+                ProgressView(value: Double(min(game.tutorialStep + 1, 5)), total: 5)
+                    .tint(.yellow)
+
+                if game.tutorialStep == 0 {
+                    TutorialCard(
+                        symbol: "crown.fill",
+                        title: "勝利条件",
+                        text: "あなたは紅軍、ミオは蒼軍。一手ずつ交互に駒を動かし、相手の王を捕らえれば勝利だよ。",
+                        notes: ["自分の駒を選び、移動先を選ぶ", "味方の駒がいるマスには動けない", "相手の駒がいるマスへ動くと捕獲"]
+                    )
+                    Button("次へ") { game.advanceTutorial() }.buttonStyle(GoldButton())
+                } else if game.tutorialStep == 1 {
+                    TutorialCard(
+                        symbol: "checkerboard.rectangle",
+                        title: "入門ルールの駒",
+                        text: "最初は5×5の盤で、王・将・槍の3種類を使うよ。",
+                        notes: ["王：周囲8方向へ1マス", "将：縦横へ最大2マス", "槍：縦横へ1マス、前方は2マスまで"]
+                    )
+                    Button("次へ") { game.advanceTutorial() }.buttonStyle(GoldButton())
+                } else if game.tutorialStep == 2 {
+                    TutorialCard(
+                        symbol: "hand.tap.fill",
+                        title: "操作方法",
+                        text: "紅軍の駒をタップすると、動けるマスが黄色く表示されるよ。続けて黄色いマスをタップすると移動する。",
+                        notes: ["黄色い丸：移動できる空きマス", "照準マーク：捕獲できる相手の駒", "選び直すときは別の紅軍の駒をタップ"]
+                    )
+                    Button("盤面で練習する") { game.advanceTutorial() }.buttonStyle(GoldButton())
+                } else if game.tutorialStep == 3 {
+                    characterImage(named: "char_04_idle")
+                        .resizable().scaledToFit().frame(maxHeight: 150).accessibilityHidden(true)
+                    Text("ミオと一手ずつ動かしてみよう")
+                        .font(.headline)
+                    Text(game.tutorialMessage)
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.yellow)
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.updatesFrequently)
+                    if let state = game.state {
+                        BoardView(state: state, selected: game.selectedSquare, legalTargets: game.legalTargets(), tap: game.tapTutorial)
+                    }
+                    if game.tutorialCPUThinking {
+                        ProgressView("ミオが考え中…")
+                    }
+                    Text("この操作練習を終えるまで通常対局には進めないよ")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    characterImage(named: "char_04_happy")
+                        .resizable().scaledToFit().frame(maxHeight: 260).accessibilityHidden(true)
+                    Text("チュートリアル完了")
+                        .font(.largeTitle.bold())
+                        .accessibilityAddTraits(.isHeader)
+                    Text("駒を選び、合法手へ動かし、CPUと交互に指す流れを覚えたよ。次はミオとの本対局へ進もう。")
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                    Button("対戦相手選択へ") { game.completeFirstPlayTutorial() }.buttonStyle(GoldButton())
+                }
+            }
+            .padding()
+        }
     }
     private var characterSelect: some View {
         NavigationStack {
@@ -205,6 +281,32 @@ struct ContentView: View {
             return Image(uiImage: image)
         }
         return Image(systemName: "person.crop.rectangle")
+    }
+}
+
+private struct TutorialCard: View {
+    let symbol: String
+    let title: String
+    let text: String
+    let notes: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label(title, systemImage: symbol)
+                .font(.title2.bold())
+                .foregroundStyle(.yellow)
+            Text(text)
+                .font(.body)
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(notes, id: \.self) { note in
+                    Label(note, systemImage: "checkmark.circle.fill")
+                        .font(.subheadline)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
     }
 }
 
