@@ -7,7 +7,17 @@ struct ContentView: View {
     private let red = Color(red: 0.55, green: 0.08, blue: 0.12)
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.black, Color(red: 0.08, green: 0.08, blue: 0.14)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            Image("tutorial_war_room")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+            LinearGradient(
+                colors: [.black.opacity(0.72), Color(red: 0.05, green: 0.04, blue: 0.1).opacity(0.78)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
             switch game.screen {
             case .title: title
             case .tutorial: firstPlayTutorial
@@ -95,15 +105,17 @@ struct ContentView: View {
                         .foregroundStyle(.yellow)
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.updatesFrequently)
+                    VictoryRuleBanner()
                     if let state = game.state {
                         BoardView(state: state, selected: game.selectedSquare, legalTargets: game.legalTargets(), tap: game.tapTutorial)
                     }
                     if game.tutorialCPUThinking {
                         ProgressView("ミオが考え中…")
                     }
-                    Text("この操作練習を終えるまで通常対局には進めないよ")
+                    Text("この練習は紅軍とミオが1手ずつ動かすと完了。本対局では、先に相手の王を捕らえた側が勝ちだよ。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 } else {
                     characterImage(named: "char_04_happy")
                         .resizable().scaledToFit().frame(maxHeight: 260).accessibilityHidden(true)
@@ -310,28 +322,74 @@ private struct TutorialCard: View {
     }
 }
 
+private struct VictoryRuleBanner: View {
+    var body: some View {
+        VStack(spacing: 8) {
+            Label("勝利：蒼軍の「王」を捕らえる", systemImage: "crown.fill")
+                .foregroundStyle(.yellow)
+            Label("敗北：紅軍の「王」を捕らえられる", systemImage: "shield.slash.fill")
+                .foregroundStyle(.red.opacity(0.9))
+        }
+        .font(.subheadline.bold())
+        .frame(maxWidth: .infinity)
+        .padding(12)
+        .background(.black.opacity(0.56), in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.yellow.opacity(0.35)))
+        .accessibilityElement(children: .combine)
+    }
+}
+
 private struct BoardView: View {
     let state: ShichijinState; let selected: Square?; let legalTargets: Set<Square>; let tap: (Square) -> Void
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) { VStack(spacing: 1) { ForEach((1...state.boardSize).reversed(), id: \.self) { rank in
-            HStack(spacing: 1) { ForEach(1...state.boardSize, id: \.self) { file in
-                let square = Square(file: file, rank: rank); let piece = state.piece(at: square)
-                Button { tap(square) } label: {
-                    ZStack { Rectangle().fill(selected == square ? Color.yellow.opacity(0.5) : ((file + rank).isMultiple(of: 2) ? Color(red:0.34,green:0.22,blue:0.12) : Color(red:0.55,green:0.39,blue:0.22)))
-                        if let piece { Text(piece.kind.rawValue).font(.title2.bold()).foregroundStyle(piece.side == .red ? Color.white : Color.cyan).padding(6).background(piece.side == .red ? Color.red.opacity(0.75) : Color.blue.opacity(0.75), in: Circle()) }
-                        if legalTargets.contains(square) {
-                            Image(systemName: piece == nil ? "circle.fill" : "scope")
-                                .font(piece == nil ? .caption : .title2.bold())
-                                .foregroundStyle(.yellow)
+        let cellSize: CGFloat = state.boardSize == 5 ? 56 : 45
+        let boardWidth = CGFloat(state.boardSize) * cellSize + CGFloat(state.boardSize - 1) * 2 + 12
+        GeometryReader { geometry in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    VStack(spacing: 2) {
+                        ForEach((1...state.boardSize).reversed(), id: \.self) { rank in
+                            HStack(spacing: 2) {
+                                ForEach(1...state.boardSize, id: \.self) { file in
+                                    let square = Square(file: file, rank: rank)
+                                    let piece = state.piece(at: square)
+                                    Button { tap(square) } label: {
+                                        ZStack {
+                                            Rectangle()
+                                                .fill(selected == square ? Color.yellow.opacity(0.5) : ((file + rank).isMultiple(of: 2) ? Color(red: 0.28, green: 0.16, blue: 0.08) : Color(red: 0.56, green: 0.37, blue: 0.16)))
+                                            Rectangle()
+                                                .stroke(Color.black.opacity(0.65), lineWidth: 1)
+                                            if let piece {
+                                                PieceToken(piece: piece)
+                                            }
+                                            if legalTargets.contains(square) {
+                                                Image(systemName: piece == nil ? "circle.fill" : "scope")
+                                                    .font(piece == nil ? .caption : .title2.bold())
+                                                    .foregroundStyle(.yellow)
+                                                    .shadow(color: .black, radius: 2)
+                                            }
+                                        }
+                                        .frame(width: cellSize, height: cellSize)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(cellLabel(square: square, piece: piece))
+                                    .accessibilityValue(selected == square ? "選択中" : legalTargets.contains(square) && piece != nil ? "捕獲可能" : legalTargets.contains(square) ? "移動可能" : "")
+                                    .accessibilityHint(piece?.side == .red ? "ダブルタップして駒を選択" : legalTargets.contains(square) ? "ダブルタップしてここへ移動" : "")
+                                    .accessibilityAddTraits(selected == square ? .isSelected : [])
+                                }
+                            }
                         }
                     }
-                }.buttonStyle(.plain).aspectRatio(1, contentMode: .fit)
-                    .accessibilityLabel(cellLabel(square: square, piece: piece))
-                    .accessibilityValue(selected == square ? "選択中" : legalTargets.contains(square) && piece != nil ? "捕獲可能" : legalTargets.contains(square) ? "移動可能" : "")
-                    .accessibilityHint(piece?.side == .red ? "ダブルタップして駒を選択" : legalTargets.contains(square) ? "ダブルタップしてここへ移動" : "")
-                    .accessibilityAddTraits(selected == square ? .isSelected : [])
-            }}
-        }}.frame(width: CGFloat(state.boardSize * 45 + 12)).padding(6).background(Color.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 10)).padding(.horizontal, 8) }
+                    .padding(6)
+                    .background(Color.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.yellow.opacity(0.38), lineWidth: 1.5))
+                    Spacer(minLength: 0)
+                }
+                .frame(minWidth: geometry.size.width)
+            }
+        }
+        .frame(height: boardWidth)
     }
 
     private func cellLabel(square: Square, piece: ShichijinPiece?) -> String {
@@ -347,6 +405,43 @@ private struct BoardView: View {
         case .vanguard: name = "先鋒"
         }
         return "\(square.notation)、\(army)の\(name)"
+    }
+}
+
+private struct PieceToken: View {
+    let piece: ShichijinPiece
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(
+                    LinearGradient(
+                        colors: piece.side == .red
+                            ? [Color(red: 0.78, green: 0.23, blue: 0.18), Color(red: 0.38, green: 0.04, blue: 0.05)]
+                            : [Color(red: 0.12, green: 0.55, blue: 0.78), Color(red: 0.03, green: 0.16, blue: 0.38)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(red: 0.92, green: 0.74, blue: 0.32), lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.7), radius: 3, y: 2)
+            Text(pieceName(piece.kind))
+                .font(.system(size: 21, weight: .black, design: .serif))
+                .foregroundStyle(.white)
+                .shadow(color: .black, radius: 1)
+        }
+        .padding(5)
+    }
+
+    private func pieceName(_ kind: PieceKind) -> String {
+        switch kind {
+        case .sovereign: "王"
+        case .general: "将"
+        case .lancer: "槍"
+        case .archer: "弓"
+        case .scout: "斥"
+        case .vanguard: "鋒"
+        }
     }
 }
 
