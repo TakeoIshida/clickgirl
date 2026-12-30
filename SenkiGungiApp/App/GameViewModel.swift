@@ -157,7 +157,9 @@ final class GameViewModel: ObservableObject {
         currentDialogue = line(for: opponent, category: .select, salt: 0)
         screen = .setup
     }
+    @Published private(set) var review: (id: UUID, board: ShichijinState, move: ShichijinMove)?
     func start(isRematch: Bool = false) {
+        review = nil
         guard tierIndex(tier) <= unlockedTierIndex else { return }
         state = try? engine.initialPosition(seed: UInt64.random(in: 1...UInt64.max), ruleTier: tier)
         selectedSquare = nil; resultText = ""; newlyUnlockedTier = nil; newlyUnlockedOpponent = nil
@@ -172,6 +174,7 @@ final class GameViewModel: ObservableObject {
         if let from = selectedSquare {
             if let move = engine.legalMoves(in: position).first(where: { $0.from == from && $0.to == square }),
                let next = try? engine.applying(move, to: position) {
+                review = (UUID(), position, move)
                 position = next; state = position; selectedSquare = nil
                 reactToPlayerMove(move, state: position)
                 checkResult()

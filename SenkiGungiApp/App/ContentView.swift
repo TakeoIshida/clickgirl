@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import GoogleMobileAds
 
 struct ContentView: View {
     @StateObject private var game = GameViewModel()
@@ -228,6 +229,10 @@ struct ContentView: View {
                 Text("新しい対戦相手「\(unlocked.name)」を解放")
                     .font(.headline).foregroundStyle(.yellow).multilineTextAlignment(.center)
             }
+            if let review = game.review {
+                MoveReview(board: review.board, move: review.move)
+                    .id(review.id)
+            }
             Button("再戦") { game.rematch() }.buttonStyle(GoldButton())
             Button("対戦相手を選ぶ") { game.backToSelect() }
         }.padding() }
@@ -311,7 +316,7 @@ private struct TutorialCard: View {
                 .font(.body)
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(notes, id: \.self) { note in
-                    Label(note, systemImage: "checkmark.circle.fill")
+                    Label(note, systemImage: ["王": PieceKind.sovereign.emblem, "将": PieceKind.general.emblem, "槍": PieceKind.lancer.emblem][String(note.prefix(1))] ?? "checkmark.circle.fill")
                         .font(.subheadline)
                 }
             }
@@ -364,7 +369,7 @@ private struct BoardView: View {
                                                 PieceToken(piece: piece)
                                             }
                                             if legalTargets.contains(square) {
-                                                Image(systemName: piece == nil ? "circle.fill" : "scope")
+                                                Image(systemName: piece == nil ? "circle.fill" : "square.dashed")
                                                     .font(piece == nil ? .caption : .title2.bold())
                                                     .foregroundStyle(.yellow)
                                                     .shadow(color: .black, radius: 2)
@@ -408,6 +413,19 @@ private struct BoardView: View {
     }
 }
 
+private extension PieceKind {
+    var emblem: String {
+        switch self {
+        case .sovereign: "crown.fill"
+        case .general: "shield.fill"
+        case .lancer: "arrow.up.right"
+        case .archer: "scope"
+        case .scout: "eye.fill"
+        case .vanguard: "bolt.fill"
+        }
+    }
+}
+
 private struct PieceToken: View {
     let piece: ShichijinPiece
 
@@ -425,10 +443,20 @@ private struct PieceToken: View {
                 )
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(red: 0.92, green: 0.74, blue: 0.32), lineWidth: 1.5))
                 .shadow(color: .black.opacity(0.7), radius: 3, y: 2)
-            Text(pieceName(piece.kind))
-                .font(.system(size: 21, weight: .black, design: .serif))
-                .foregroundStyle(.white)
+            GeometryReader { box in
+                let size = min(box.size.width, box.size.height)
+                VStack(spacing: 0) {
+                    Image(systemName: piece.kind.emblem)
+                        .resizable().scaledToFit()
+                        .frame(width: size * 0.68, height: size * 0.46)
+                        .foregroundStyle(Color(red: 1, green: 0.87, blue: 0.51))
+                    Text(pieceName(piece.kind))
+                        .font(.system(size: size * 0.39, weight: .black, design: .serif))
+                        .foregroundStyle(.white)
+                }
+                .frame(width: size, height: size)
                 .shadow(color: .black, radius: 1)
+            }
         }
         .padding(5)
     }
@@ -460,5 +488,47 @@ private struct DialogueBubble: View {
             .frame(maxWidth: .infinity)
             .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.15)))
+    }
+}
+
+
+private struct MoveReview: View {
+    let board: ShichijinState
+    let move: ShichijinMove
+    @State private var video: RewardedAd?
+    @State private var unlocked = false
+    @State private var failed = false
+    @State private var selected: Square?
+
+    var body: some View {
+        VStack(spacing: 10) {
+            if unlocked {
+                Text("ミオと振り返る・最後の一手").font(.headline)
+                Text("あなたは \(move.from.notation) から \(move.to.notation) へ動かしたよ。紅軍の駒を選んで、ほかの移動先も見てみよう。")
+                let moves = ShichijinRulesEngine().legalMoves(in: board)
+                let targets = Set(moves.filter { $0.from == selected }.map(\.to))
+                BoardView(state: board, selected: selected, legalTargets: targets) { square in
+                    selected = board.piece(at: square)?.side == .red ? square : nil
+                }
+            } else if failed {
+                Text("広告を読み込めなかったよ。再戦や相手選択に進めるよ。").font(.caption)
+            } else {
+                Button("テスト広告を1本見てミオと最後の一手を振り返る") {
+                    guard let ad = video else { return }
+                    video = nil
+                    ad.present(from: nil) { unlocked = true }
+                }
+                .disabled(video == nil)
+                .foregroundStyle(.yellow)
+            }
+        }
+        .task {
+            MobileAds.shared.start(completionHandler: nil)
+            do {
+                video = try await RewardedAd.load(with: "ca-app-pub-3940256099942544/1712485313", request: Request())
+            } catch {
+                failed = true
+            }
+        }
     }
 }

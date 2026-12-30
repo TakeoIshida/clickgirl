@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        AA7777777777777777777771 = {isa = PBXBuildFile; productRef = AA7777777777777777777772; };
 		00083A6DE32E597135C0BD89 /* char_04_bond.png in Resources */ = {isa = PBXBuildFile; fileRef = 68AA6F6DDCAF0EEDE8818D3D /* char_04_bond.png */; };
 		008A87C96AA4E8ABE56812F1 /* char_07_defeat.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C5363ED5341182879E120EB /* char_07_defeat.png */; };
 		0092FAD6C21A01026DB5BD02 /* char_08_select.png in Resources */ = {isa = PBXBuildFile; fileRef = F67FDDCF1E88E6FB73B8D2B9 /* char_08_select.png */; };
@@ -178,6 +179,8 @@
 		FF1EEA35A957744A4B3CB61A /* char_11_worried.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D790880C45D1E49502B5AAD /* char_11_worried.png */; };
 		FFA8F97DA1BD8964C70E5F3E /* char_03_attack.png in Resources */ = {isa = PBXBuildFile; fileRef = 554ECA2E18B04597EC9819DC /* char_03_attack.png */; };
 /* End PBXBuildFile section */
+        AA7777777777777777777772 = {isa = XCSwiftPackageProductDependency; package = AA7777777777777777777773; productName = GoogleMobileAds; };
+        AA7777777777777777777773 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git"; requirement = {kind = upToNextMajorVersion; minimumVersion = 12.0.0; }; };
 
 /* Begin PBXFileReference section */
 		01DCFA360CF6F898C4FEE523 /* char_02_worried.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = char_02_worried.png; path = App/Resources/Characters/char_02_worried.png; sourceTree = "<group>"; };
@@ -358,6 +361,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA7777777777777777777771,
 				A29DE739C192D4C5D40F64D1 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -587,6 +591,7 @@
 /* Begin PBXNativeTarget section */
 		3CD96018A970D1FCE2132141 /* SenkiGungiApp */ = {
 			isa = PBXNativeTarget;
+			packageProductDependencies = (AA7777777777777777777772,);
 			buildConfigurationList = 9D0DD56B4CC61CCB9C63DB8F /* Build configuration list for PBXNativeTarget "SenkiGungiApp" */;
 			buildPhases = (
 				C791B1033BE6E8195565CEA8 /* Sources */,
@@ -607,6 +612,7 @@
 /* Begin PBXProject section */
 		70268857AB431C905668CD6A /* Project object */ = {
 			isa = PBXProject;
+			packageReferences = (AA7777777777777777777773,);
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
@@ -944,7 +950,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = JS3245KG7Q;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -965,7 +971,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = JS3245KG7Q;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
