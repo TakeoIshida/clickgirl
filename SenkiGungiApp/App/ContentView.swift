@@ -493,6 +493,15 @@ private struct DialogueBubble: View {
 
 
 private struct MoveReview: View {
+    private var useLiveAds: Bool {
+        #if DEBUG || targetEnvironment(simulator)
+        return false
+        #else
+        return Bundle.main.object(forInfoDictionaryKey: "EnableProductionRewards") as? Bool == true
+            && Bundle.main.appStoreReceiptURL?.lastPathComponent == "receipt"
+        #endif
+    }
+
     let board: ShichijinState
     let move: ShichijinMove
     @State private var video: RewardedAd?
@@ -513,7 +522,7 @@ private struct MoveReview: View {
             } else if failed {
                 Text("広告を読み込めなかったよ。再戦や相手選択に進めるよ。").font(.caption)
             } else {
-                Button("テスト広告を1本見てミオと最後の一手を振り返る") {
+                Button(useLiveAds ? "広告を1本見てミオと最後の一手を振り返る" : "テスト広告を1本見てミオと最後の一手を振り返る") {
                     guard let ad = video else { return }
                     video = nil
                     ad.present(from: nil) { unlocked = true }
@@ -525,7 +534,7 @@ private struct MoveReview: View {
         .task {
             MobileAds.shared.start(completionHandler: nil)
             do {
-                video = try await RewardedAd.load(with: "ca-app-pub-3940256099942544/1712485313", request: Request())
+                video = try await RewardedAd.load(with: useLiveAds ? "ca-app-pub-8244563543256981/2136346070" : "ca-app-pub-3940256099942544/1712485313", request: Request())
             } catch {
                 failed = true
             }
